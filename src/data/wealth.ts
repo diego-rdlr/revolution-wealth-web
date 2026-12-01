@@ -622,7 +622,7 @@ export type Opcion = string | { label: string; value: string };
 export interface Campo {
   name: string;
   label: string;
-  tipo: 'texto' | 'email' | 'tel' | 'fecha' | 'opciones' | 'monto' | 'curp' | 'area';
+  tipo: 'texto' | 'email' | 'tel' | 'fecha' | 'opciones' | 'monto' | 'curp' | 'area' | 'pais';
   opciones?: Opcion[];
   ayuda?: string;
   placeholder?: string;
@@ -669,8 +669,7 @@ export const perfilPagina = {
         {
           name: 'residencia_fiscal_rwm',
           label: 'País de residencia fiscal',
-          tipo: 'texto',
-          ayuda: 'Si tienes más de uno, indícalos todos.',
+          tipo: 'pais',
         },
       ],
     },

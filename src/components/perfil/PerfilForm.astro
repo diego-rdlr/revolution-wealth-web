@@ -8,6 +8,7 @@ import Title from '../Title.astro';
 import { perfilPagina as p } from '../../data/wealth';
 import { HUBSPOT, hubspotSubmitUrl } from '../../config/hubspot';
 import { ladas } from '../../data/ladas';
+import { paises, paisesDestacados } from '../../data/paises';
 
 const total = p.pasos.length;
 const endpoint = HUBSPOT.perfilFormId ? hubspotSubmitUrl(HUBSPOT.perfilFormId) : '';
@@ -57,6 +58,24 @@ const endpoint = HUBSPOT.perfilFormId ? hubspotSubmitUrl(HUBSPOT.perfilFormId) :
                   </label>
                   {c.tipo === 'area' ? (
                     <textarea id={`pf-${c.name}`} name={c.name} rows="3" />
+                  ) : c.tipo === 'pais' ? (
+                    // Catálogo de países (una sola respuesta); a HubSpot va el código ISO
+                    <div class="pf__select">
+                      <select id={`pf-${c.name}`} name={c.name} data-requerido={c.opcional ? undefined : ''} required={!c.opcional} autocomplete="country">
+                        <option value="" disabled selected>
+                          Elige un país
+                        </option>
+                        {paisesDestacados.map((iso) => (
+                          <option value={iso}>{paises.find((x) => x.iso === iso)?.nombre}</option>
+                        ))}
+                        <option disabled>──────────</option>
+                        {paises
+                          .filter((x) => !paisesDestacados.includes(x.iso))
+                          .map((x) => (
+                            <option value={x.iso}>{x.nombre}</option>
+                          ))}
+                      </select>
+                    </div>
                   ) : c.tipo === 'tel' ? (
                     // Lada en lista desplegable + número nacional; al enviar se juntan como "+52 5512345678"
                     <div class="pf__tel">
@@ -246,7 +265,7 @@ const endpoint = HUBSPOT.perfilFormId ? hubspotSubmitUrl(HUBSPOT.perfilFormId) :
         if (!visible(campo)) continue;
         let msg = '';
         const radios = campo.querySelectorAll<HTMLInputElement>('input[type=radio]');
-        const input = campo.querySelector<HTMLInputElement | HTMLTextAreaElement>('input:not([type=radio]):not([data-sin-curp]), textarea');
+        const input = campo.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input:not([type=radio]):not([data-sin-curp]), textarea, select[name]');
         if (radios.length) {
           if (![...radios].some((r) => r.checked)) msg = 'Elige una opción.';
         } else if (input && input.type === 'checkbox') {
@@ -271,7 +290,7 @@ const endpoint = HUBSPOT.perfilFormId ? hubspotSubmitUrl(HUBSPOT.perfilFormId) :
         setError(campo, msg);
         if (msg && !primero) primero = campo;
       }
-      primero?.querySelector<HTMLElement>('input, textarea')?.focus();
+      primero?.querySelector<HTMLElement>('input, textarea, select[name]')?.focus();
       return !primero;
     };
     form.addEventListener('input', (e) => {
@@ -306,7 +325,7 @@ const endpoint = HUBSPOT.perfilFormId ? hubspotSubmitUrl(HUBSPOT.perfilFormId) :
       const endpoint = root.dataset.endpoint;
       const fields: { objectTypeId: string; name: string; value: string }[] = [];
       const add = (name: string, value: string) => value && fields.push({ objectTypeId: '0-1', name, value });
-      for (const el of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[name], textarea[name]')) {
+      for (const el of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input[name], textarea[name], select[name]')) {
         if (el.name === 'privacidad' || el.disabled || !visible(el)) continue;
         if (el instanceof HTMLInputElement && el.type === 'radio' && !el.checked) continue;
         let v = el.value.trim();
@@ -473,6 +492,54 @@ const endpoint = HUBSPOT.perfilFormId ? hubspotSubmitUrl(HUBSPOT.perfilFormId) :
   .pf input:disabled {
     opacity: 0.35;
   }
+  /* Lista desplegable (país): misma línea inferior que los demás campos, con flecha propia */
+  .pf__select {
+    position: relative;
+  }
+  .pf__select::after {
+    content: '';
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 1px solid var(--mist);
+    border-bottom: 1px solid var(--mist);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+  .pf__select select {
+    width: 100%;
+    padding: 12px 24px 12px 0;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0;
+    background: transparent;
+    color: var(--paper);
+    font: inherit;
+    font-size: 18px;
+    line-height: 1.4;
+    color-scheme: dark;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: border-color 0.25s ease;
+  }
+  .pf__select select:invalid {
+    color: rgba(255, 255, 255, 0.28);
+  }
+  .pf__select select option {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .pf__select select:focus {
+    outline: none;
+    border-bottom-color: var(--gold);
+  }
+  .pf__campo:global(.is-error) .pf__select select {
+    border-bottom-color: #e3a08f;
+  }
+
   /* Teléfono: lada + número sobre la misma línea. El <select> real queda encima, transparente,
      para que el sistema abra su lista nativa (en celular, la ruleta) y se vea solo bandera y código */
   .pf__tel {
