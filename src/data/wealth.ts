@@ -667,7 +667,8 @@ export const perfilPagina = {
         { name: 'phone', label: 'Teléfono', tipo: 'tel', placeholder: '55 1234 5678' },
         { name: 'fecha_de_nacimiento', label: 'Fecha de nacimiento', tipo: 'fecha' },
         {
-          name: 'residencia_fiscal_rwm',
+          // pais_residencia_fiscal_rwm (lista desplegable) reemplaza a residencia_fiscal_rwm, que era texto
+          name: 'pais_residencia_fiscal_rwm',
           label: 'País de residencia fiscal',
           tipo: 'pais',
         },
