@@ -1,7 +1,8 @@
 // Catálogo de países para "País de residencia fiscal" en /perfil (ISO 3166-1, nombres en español).
 // El valor que se manda a HubSpot es el código ISO (MX, US, BO...); la etiqueta es el nombre.
 // La misma lista, con los mismos códigos, está cargada como opciones de la propiedad
-// residencia_fiscal_rwm en HubSpot: si cambias algo aquí, cámbialo allá también.
+// pais_residencia_fiscal_rwm en HubSpot. HubSpot tiene además AQ, BV, GS, HM y UM (deshabitados),
+// que la web no ofrece. Regla: todo código de esta lista debe existir allá, o el país no se guarda.
 export type Pais = { iso: string; nombre: string };
 
 /** Van primero en la lista, en este orden */
@@ -134,7 +135,6 @@ export const paises: Pais[] = [
   { iso: 'KE', nombre: 'Kenia' },
   { iso: 'KG', nombre: 'Kirguistán' },
   { iso: 'KI', nombre: 'Kiribati' },
-  { iso: 'XK', nombre: 'Kosovo' },
   { iso: 'KW', nombre: 'Kuwait' },
   { iso: 'LA', nombre: 'Laos' },
   { iso: 'LS', nombre: 'Lesoto' },
