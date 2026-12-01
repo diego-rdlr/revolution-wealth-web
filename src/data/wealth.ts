@@ -132,11 +132,10 @@ export const niveles = {
   lede: 'Asignamos a cada cliente el nivel de atención que su patrimonio requiere.',
   columnas: ['NIVEL', 'MONTO DE INVERSIÓN (MXN)', 'ATENCIÓN'],
   items: [
-    { nivel: 'Digital', monto: 'Hasta $999,999', atencion: 'Mesa digital · 1 sesión de asesoría' },
     { nivel: 'Plus', monto: '$1,000,000 – $9,999,999', atencion: 'Asesor asignado de RWM con revisiones trimestrales del Asset Allocation' },
     { nivel: 'Private', monto: '$10,000,000 o más', atencion: 'Asesor asignado de RWM con revisiones mensuales del Asset Allocation' },
   ],
-  nota: 'Nota: el nivel Digital está diseñado para autogestión e incluye una sesión de asesoría al inicio. Todos los niveles conservan los beneficios de RWM, WC y WM.',
+  nota: 'Nota: todos los niveles conservan los beneficios de RWM, WC y WM.',
 };
 
 /** Figma 424:538 · "04 · Proceso" */
