@@ -8,9 +8,12 @@ import { LAYOUT } from '../config/layout';
 interface Props {
   title: string;
   description: string;
+  /** Imagen para la vista previa del link (WhatsApp, correo, redes). Opcional. */
+  image?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, image } = Astro.props;
+const imageUrl = image ? new URL(image, Astro.site).href : undefined;
 ---
 
 <!doctype html>
@@ -27,6 +30,18 @@ const { title, description } = Astro.props;
     <link rel="manifest" href={u('/site.webmanifest')} />
     <link rel="preload" href={u('/fonts/FeatureDisplay-Light.ttf')} as="font" type="font/ttf" crossorigin />
     <title>{title}</title>
+    {
+      imageUrl && (
+        <>
+          <meta property="og:type" content="website" />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:image" content={imageUrl} />
+          <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
     {MOTION_ENABLED && <Motion />}
   </head>
   <body>

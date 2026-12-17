@@ -1,0 +1,484 @@
+/* Rumbo 2027 (/wealth/rumbo-2027). Recrea la invitación de Marisol Gudiño sobre los tokens del sitio.
+   Todo va con prefijo rb- para no chocar con el resto del sitio. */
+
+.rumbo {
+  --rb-anio: #c9d6e0; /* "2027" de la invitación: acero muy claro */
+  --rb-linea: rgba(255, 255, 255, 0.14);
+  --rb-error: #e3a08f;
+}
+
+/* ——— Portada: la invitación ——— */
+.rb-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(100svh, 980px);
+  padding: calc(var(--nav-h) + clamp(56px, 8vw, 120px)) 0 clamp(64px, 8vw, 112px);
+  background: #0c0c0c;
+}
+.rb-hero__foto {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(58%, 820px);
+  z-index: -1;
+}
+.rb-hero__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% 40%;
+}
+/* La foto se funde con el negro hacia el texto, como en la invitación */
+.rb-hero__foto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #0c0c0c 0%, rgba(12, 12, 12, 0.72) 22%, rgba(12, 12, 12, 0) 55%),
+    linear-gradient(180deg, rgba(12, 12, 12, 0) 70%, #0c0c0c 100%);
+}
+.rb-hero__marco {
+  position: absolute;
+  inset: calc(var(--nav-h) + 20px) clamp(12px, 2.5vw, 40px) clamp(12px, 2.5vw, 40px);
+  border: 1px solid var(--rb-linea);
+  pointer-events: none;
+}
+.rb-hero__texto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.rb-hero__kicker {
+  font-family: var(--f-mono);
+  font-size: clamp(0.75rem, 0.7rem + 0.25vw, 1rem);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+.rb-hero__titulo {
+  margin-top: clamp(16px, 2vw, 28px);
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: clamp(5rem, 2rem + 11vw, 12rem);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+}
+.rb-hero__titulo span {
+  display: block;
+}
+.rb-hero__anio {
+  color: var(--rb-anio);
+}
+.rb-hero__sub {
+  margin-top: clamp(16px, 2vw, 28px);
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 3rem);
+  line-height: 1.1;
+  color: var(--paper);
+}
+.rb-hero__datos {
+  width: min(100%, 760px);
+  margin-top: clamp(32px, 4vw, 56px);
+  padding-top: clamp(24px, 3vw, 40px);
+  border-top: 1px solid var(--rb-linea);
+}
+.rb-hero__fecha {
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 3.25rem);
+  line-height: 1.1;
+  color: var(--paper);
+}
+.rb-hero__lugar {
+  margin-top: 14px;
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.5rem);
+  color: var(--paper);
+}
+.rb-hero__hora {
+  margin-top: 10px;
+  font-family: var(--f-mono);
+  font-size: clamp(0.6875rem, 0.62rem + 0.3vw, 0.95rem);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+.rb-hero__cta {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+/* ——— Botones (mismo lenguaje que Button.astro, también como <button>) ——— */
+.rb-boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 22px;
+  border: 1px solid var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.rb-boton:hover {
+  background: #ffffff;
+}
+.rb-boton__flecha {
+  color: var(--navy);
+  letter-spacing: 0;
+  transition: transform 0.2s ease;
+}
+.rb-boton:hover .rb-boton__flecha {
+  transform: translateY(2px);
+}
+.rb-boton:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.rb-boton:focus-visible {
+  outline: 2px solid var(--steel);
+  outline-offset: 3px;
+}
+.rb-boton--contorno {
+  background: transparent;
+  color: var(--paper);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.rb-boton--contorno:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.rb-boton--contorno .rb-boton__flecha {
+  color: var(--steel);
+}
+
+/* ——— Confirmación ——— */
+.rb-confirmar {
+  position: relative;
+  padding: var(--section-y) 0;
+  border-top: 1px solid var(--edge-dark);
+  background:
+    radial-gradient(60% 50% at 85% 0%, rgba(156, 189, 209, 0.1), rgba(156, 189, 209, 0) 70%),
+    var(--ink);
+}
+.rb-confirmar__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 80px;
+  align-items: start;
+}
+.rb-confirmar__intro {
+  position: sticky;
+  top: calc(var(--nav-h) + 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.rb-confirmar__lede {
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--silver);
+}
+.rb-logistica {
+  width: 100%;
+  margin: 8px 0 0;
+}
+.rb-logistica__fila {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 16px;
+  padding-block: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.rb-logistica dt {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  line-height: 24px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+.rb-logistica dd {
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: 1.6;
+  color: var(--paper);
+}
+.rb-logistica__fila.is-pendiente dd {
+  color: var(--mist);
+  font-style: italic;
+}
+.rb-confirmar__nota {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mist);
+}
+
+/* Tarjeta del formulario (misma que /wealth/perfil) */
+.rb-rsvp {
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+.rb-card {
+  padding: 36px 40px 32px;
+  border: 1px solid rgba(164, 194, 212, 0.28);
+  border-radius: var(--radius);
+  background: linear-gradient(150deg, rgba(164, 194, 212, 0.12), rgba(156, 189, 209, 0.03) 70%);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+.rb-form[hidden],
+.rb-gracias[hidden] {
+  display: none;
+}
+.rb-campo {
+  padding-top: 26px;
+}
+.rb-campo:first-child {
+  padding-top: 0;
+}
+.rb-campo[hidden] {
+  display: none;
+}
+.rb-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.rb-grupo {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.rb-label {
+  display: block;
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: var(--t-base);
+  line-height: 1.45;
+  color: var(--paper);
+}
+.rb-form input[type='text'],
+.rb-form input[type='email'] {
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0;
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.4;
+  color-scheme: dark;
+  transition: border-color 0.25s ease;
+}
+.rb-form input:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+}
+.rb-ayuda {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mist);
+}
+.rb-opciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.rb-opcion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--silver);
+  font-size: 15px;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.rb-opcion::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.rb-opcion input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.rb-opcion:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--paper);
+}
+.rb-opcion:has(input:checked) {
+  border-color: var(--gold);
+  background: rgba(198, 160, 82, 0.1);
+  color: var(--paper);
+}
+.rb-opcion:has(input:checked)::before {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+.rb-opcion:has(input:focus-visible) {
+  outline: 2px solid var(--steel);
+  outline-offset: 2px;
+}
+.rb-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: var(--t-small);
+  line-height: 1.6;
+  color: var(--silver);
+  cursor: pointer;
+}
+.rb-check input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--gold);
+}
+.rb-check a {
+  color: var(--paper);
+}
+.rb-error,
+.rb-fallo {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--rb-error);
+}
+.rb-fallo {
+  margin-top: 24px;
+}
+.rb-campo.is-error input[type='text'],
+.rb-campo.is-error input[type='email'] {
+  border-bottom-color: var(--rb-error);
+}
+.rb-campo.is-error .rb-opcion {
+  border-color: rgba(227, 160, 143, 0.5);
+}
+.rb-enviar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.rb-nota {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--mist);
+}
+.rb-gracias {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  padding-block: 48px;
+}
+.rb-gracias:focus {
+  outline: none;
+}
+.rb-gracias p {
+  max-width: 520px;
+  font-size: var(--t-base);
+  line-height: 1.65;
+  color: var(--silver);
+}
+.rb-sello {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 8px rgba(198, 160, 82, 0.15);
+}
+.rb-luma {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.rb-luma__texto {
+  font-size: var(--t-base);
+  color: var(--silver);
+}
+
+/* ——— Pantallas medianas y celular ——— */
+@media (max-width: 1024px) {
+  .rb-confirmar__grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .rb-confirmar__intro {
+    position: static;
+  }
+}
+@media (max-width: 760px) {
+  .rb-hero {
+    min-height: 0;
+    padding-top: calc(var(--nav-h) + 48px);
+  }
+  .rb-hero__foto {
+    width: 78%;
+    opacity: 0.55;
+  }
+  .rb-hero__foto::after {
+    background:
+      linear-gradient(90deg, #0c0c0c 0%, rgba(12, 12, 12, 0.5) 45%, rgba(12, 12, 12, 0.2) 100%),
+      linear-gradient(180deg, rgba(12, 12, 12, 0) 60%, #0c0c0c 100%);
+  }
+  .rb-hero__marco {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .rb-card {
+    padding: 26px 20px 24px;
+  }
+  .rb-fila {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .rb-fila .rb-campo + .rb-campo {
+    padding-top: 26px;
+  }
+  .rb-logistica__fila {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .rb-enviar .rb-boton {
+    width: 100%;
+    justify-content: center;
+  }
+  .rb-hero__hora {
+    letter-spacing: 0.18em;
+  }
+}

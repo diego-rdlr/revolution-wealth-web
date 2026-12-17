@@ -1,0 +1,69 @@
+---
+// /wealth/rumbo-2027 · Rumbo 2027, evento privado de Revolution Wealth (miércoles 20 de enero de 2027).
+// La portada recrea la invitación de Marisol Gudiño (velero + brújula); abajo, la confirmación
+// de asistencia, que escribe en HubSpot (grupo "Evento Rumbo 2027"; ver docs/HUBSPOT-RUMBO-2027.md).
+// Texto y datos del evento: src/data/rumbo2027.ts. Estilos: src/styles/rumbo-2027.css.
+import '@fontsource/source-serif-4/300-italic.css';
+import '../styles/rumbo-2027.css';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Kicker from '../components/Kicker.astro';
+import Title from '../components/Title.astro';
+import Confirmacion from '../components/rumbo/Confirmacion.astro';
+import { u } from '../config/base';
+import { rumbo2027 as r } from '../data/rumbo2027';
+---
+
+<Base title={r.meta.title} description={r.meta.description} image={r.meta.image}>
+  <Nav />
+  <main class="rumbo">
+    <section class="rb-hero theme-dark" aria-labelledby="rb-titulo">
+      <div class="rb-hero__foto" aria-hidden="true">
+        <img src={u('/img/rumbo-2027-velero.webp')} alt="" width="475" height="1460" fetchpriority="high" />
+      </div>
+      <div class="rb-hero__marco" aria-hidden="true"></div>
+
+      <div class="container rb-hero__texto">
+        <p class="rb-hero__kicker">{r.kicker}</p>
+        <h1 class="rb-hero__titulo" id="rb-titulo">
+          <span>{r.title[0]}</span>
+          <span class="rb-hero__anio">{r.title[1]}</span>
+        </h1>
+        <p class="rb-hero__sub">{r.subtitulo}</p>
+        <div class="rb-hero__datos">
+          <p class="rb-hero__fecha">{r.evento.fecha}</p>
+          <p class="rb-hero__lugar">{r.evento.lugar}</p>
+          <p class="rb-hero__hora">{r.evento.horario}</p>
+        </div>
+        <a class="rb-boton rb-hero__cta" href="#confirmar">
+          <span>Confirmar asistencia</span>
+          <span class="rb-boton__flecha" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="rb-confirmar theme-dark" id="confirmar" aria-labelledby="rb-confirmar-titulo">
+      <div class="container rb-confirmar__grid">
+        <div class="rb-confirmar__intro">
+          <Kicker text={r.form.kicker} />
+          <Title lines={r.form.titulo} as="h2" id="rb-confirmar-titulo" />
+          <p class="rb-confirmar__lede">{r.lede}</p>
+          <dl class="rb-logistica">
+            {
+              r.logistica.map((l) => (
+                <div class:list={['rb-logistica__fila', { 'is-pendiente': l.valor === 'Por confirmar' }]}>
+                  <dt>{l.label}</dt>
+                  <dd>{l.valor}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="rb-confirmar__nota">{r.notaLogistica}</p>
+        </div>
+        <Confirmacion />
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
