@@ -17,11 +17,10 @@ export const HUBSPOT = {
   /** "Cuestionario de Alta de Cliente y Perfil de Riesgo" (link para compartir: ukifj.share.hsforms.com/21a3JzSjsRWKuvxxvcbcplw) */
   perfilFormId: 'd5adc9cd-28ec-4562-aebf-1c6f71b72997',
   /**
-   * Rumbo 2027 (/wealth/rumbo-2027): formulario de confirmación del evento. Vacío = aún no existe
-   * en HubSpot; la página se ve completa pero al enviar muestra el mensaje de error.
-   * Pasos para crearlo: docs/HUBSPOT-RUMBO-2027.md
+   * Rumbo 2027 (/wealth/rumbo-2027): "RW · Rumbo 2027 · Confirmación (web)" (creado el 17-dic).
+   * Campos: firstname, lastname, email y el grupo "Evento Rumbo 2027". Ver docs/HUBSPOT-RUMBO-2027.md
    */
-  rumbo2027FormId: '',
+  rumbo2027FormId: 'bf88082b-e383-497f-b6da-c0ea873ebbbc',
 };
 
 export const hubspotSubmitUrl = (formId: string) =>

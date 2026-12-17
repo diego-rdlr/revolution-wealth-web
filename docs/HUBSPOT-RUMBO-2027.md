@@ -31,7 +31,7 @@ Los valores coinciden con las opciones creadas el 17-dic-2026 (revisadas por API
 ## Estado
 
 - [x] Propiedades del grupo "Evento Rumbo 2027" (17-dic)
-- [ ] Formulario en HubSpot y su ID en `src/config/hubspot.ts` → `rumbo2027FormId`
+- [x] Formulario "RW · Rumbo 2027 · Confirmación (web)" en HubSpot y su ID en `src/config/hubspot.ts` → `rumbo2027FormId` (17-dic)
 - [ ] Prueba con un contacto interno: confirmar, volver a confirmar con otro acompañante, cancelar
 - [ ] Decidir el link: correo en la URL o código por invitado (abajo)
 - [ ] Datos por confirmar en `src/data/rumbo2027.ts`: horario y lugar (la invitación y el PDF de Hugo no coinciden), estacionamiento, código de vestimenta
