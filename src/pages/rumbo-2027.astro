@@ -1,85 +1,181 @@
 ---
 // /wealth/rumbo-2027 · Rumbo 2027, evento privado de Revolution Wealth (miércoles 20 de enero de 2027).
-// Página de evento tipo Luma: en compu cabe en una sola pantalla (portada y detalles a la izquierda,
-// título, fecha, lugar y confirmación a la derecha); en celular va todo en una columna.
-// Lleva el branding de la invitación de Marisol Gudiño (Rumbo 2027 · Visión de mercado), no la invitación.
+// Landing de registro de Marisol Gudiño (Figma RevolutionWealth_organico, frame 553:2):
+// portada con el velero, intro, programa, ponentes, confirmación y pie.
 // La confirmación escribe en HubSpot (grupo "Evento Rumbo 2027"; ver docs/HUBSPOT-RUMBO-2027.md).
 // Texto y datos del evento: src/data/rumbo2027.ts. Estilos: src/styles/rumbo-2027.css.
+import '@fontsource/geist/600.css';
 import '@fontsource/source-serif-4/300-italic.css';
 import '../styles/rumbo-2027.css';
 import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Portada from '../components/rumbo/Portada.astro';
 import Confirmacion from '../components/rumbo/Confirmacion.astro';
+import { u } from '../config/base';
 import { rumbo2027 as r } from '../data/rumbo2027';
+
+const img = (f: string) => u(`/img/rumbo-2027/${f}`);
+const iconos = {
+  fecha:
+    '<path d="M4.125 3.75h9.75c.83 0 1.5.67 1.5 1.5v8.625c0 .83-.67 1.5-1.5 1.5h-9.75c-.83 0-1.5-.67-1.5-1.5V5.25c0-.83.67-1.5 1.5-1.5Z"/><path d="M2.625 7.5h12.75M6 2.25v3M12 2.25v3"/>',
+  hora: '<circle cx="9" cy="9" r="6.375"/><path d="M9 5.625V9l2.25 1.5"/>',
+  lugar:
+    '<path d="M9 15.75s-4.875-4.2-4.875-8.25a4.875 4.875 0 0 1 9.75 0C13.875 11.55 9 15.75 9 15.75Z"/><circle cx="9" cy="7.5" r="1.8"/>',
+};
+const flecha = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4"/></svg>';
 ---
 
 <Base title={r.meta.title} description={r.meta.description} image={r.meta.image}>
-  <Nav />
-  <main class="rumbo theme-dark">
-    <div class="rb-evento">
-      <aside class="rb-lado">
-        <Portada />
+  <main class="rumbo">
+    <header class="rb-nav">
+      <div class="rb-nav__marcas">
+        <img src={img('logo-revolution.svg')} alt="Revolution Inc." width="129" height="30" />
+        <span class="rb-nav__div" aria-hidden="true"></span>
+        <img src={img('logo-wealth.svg')} alt="Revolution Wealth" width="149" height="15" />
+      </div>
+      <nav class="rb-nav__links" aria-label="Secciones">
+        <a href="#evento">El evento</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#ponentes">Ponentes</a>
+        <a class="rb-boton rb-boton--chico" href="#confirmar">Confirmar asistencia</a>
+      </nav>
+    </header>
 
-        <div class="rb-bloque rb-presenta">
-          <p class="rb-bloque__titulo">Presenta</p>
-          <p class="rb-presenta__nombre">{r.presenta}</p>
+    <section class="rb-hero" aria-labelledby="rb-titulo">
+      <img class="rb-hero__velero" src={img('hero-velero.webp')} alt="" width="864" height="1536" fetchpriority="high" />
+      <div class="rb-hero__velo" aria-hidden="true"></div>
+      <img class="rb-hero__brujula" src={img('hero-brujula.svg')} alt="" aria-hidden="true" />
+      <div class="rb-hero__contenido">
+        <p class="rb-pildora"><span aria-hidden="true"></span>{r.etiqueta}</p>
+        <h1 class="rb-titulo" id="rb-titulo">{r.title[0]} <span>{r.title[1]}</span></h1>
+        <p class="rb-sub">{r.subtitulo}</p>
+        <p class="rb-hero__lede">{r.lede}</p>
+        <div class="rb-hero__botones">
+          <a class="rb-boton" href="#confirmar">Confirmar asistencia <Fragment set:html={flecha} /></a>
+          <a class="rb-boton rb-boton--contorno" href="#agenda">Ver agenda</a>
         </div>
+      </div>
+      <ul class="rb-datos">
+        <li class="rb-dato">
+          <span class="rb-icono"><svg viewBox="0 0 18 18" aria-hidden="true" set:html={iconos.fecha} /></span>
+          <span><span class="rb-dato__label">Fecha</span><span class="rb-dato__fuerte">{r.evento.fecha}</span></span>
+        </li>
+        <li class="rb-dato">
+          <span class="rb-icono"><svg viewBox="0 0 18 18" aria-hidden="true" set:html={iconos.hora} /></span>
+          <span>
+            <span class="rb-dato__label">Horario</span><span class="rb-dato__fuerte">{r.evento.registro}</span>
+            <span class="rb-dato__suave">{r.evento.apertura}</span>
+          </span>
+        </li>
+        <li class="rb-dato">
+          <span class="rb-icono"><svg viewBox="0 0 18 18" aria-hidden="true" set:html={iconos.lugar} /></span>
+          <span>
+            <span class="rb-dato__label">Lugar</span><span class="rb-dato__fuerte">{r.evento.lugar}</span>
+            <span class="rb-dato__suave">{r.evento.ciudad}</span>
+          </span>
+        </li>
+      </ul>
+    </section>
 
-        <div class="rb-bloque rb-acerca">
-          <p class="rb-bloque__titulo">Acerca del evento</p>
-          <p class="rb-acerca__texto">{r.lede}</p>
-          <dl class="rb-detalles">
-            {
-              r.detalles.map((d) => (
-                <div class:list={['rb-detalles__fila', { 'is-pendiente': d.valor === 'Por confirmar' }]}>
-                  <dt>{d.label}</dt>
-                  <dd>{d.valor}</dd>
-                </div>
-              ))
-            }
-          </dl>
-        </div>
+    <section class="rb-intro" id="evento" aria-labelledby="rb-intro-titulo">
+      <h2 class="rb-h2" id="rb-intro-titulo">
+        {r.intro.titulo[0]}<br />{r.intro.titulo[1]}<br /><span class="rb-h2__acento">{r.intro.titulo[2]}</span>
+      </h2>
+      <div class="rb-intro__cuerpo">
+        <p class="rb-intro__lead">{r.intro.lead}</p>
+        <p class="rb-intro__texto">{r.intro.texto}</p>
+        <dl class="rb-detalles">
+          {
+            r.intro.detalles.map((d) => (
+              <div class="rb-detalles__fila">
+                <dt>{d.label}</dt>
+                <dd>
+                  {d.valor}
+                  {d.nota && <span>{d.nota}</span>}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
 
-        <p class="rb-legal">{r.legal}</p>
-      </aside>
+    <section class="rb-programa" id="agenda" aria-labelledby="rb-programa-titulo">
+      <img class="rb-programa__brujula" src={img('programa-brujula.svg')} alt="" aria-hidden="true" />
+      <div class="rb-programa__intro">
+        <h2 class="rb-h2" id="rb-programa-titulo">{r.programa.titulo[0]}<br /><span class="rb-h2__acento">{r.programa.titulo[1]}</span></h2>
+        <p class="rb-programa__texto">{r.programa.texto[0]}<br />{r.programa.texto[1]}</p>
+      </div>
+      <ol class="rb-agenda">
+        {
+          r.programa.bloques.map((b, i) => (
+            <li class:list={['rb-agenda__fila', { 'is-ultima': i === r.programa.bloques.length - 1 }]}>
+              <p class="rb-agenda__hora">{b.hora}<span>a. m.</span></p>
+              <span class="rb-agenda__punto" aria-hidden="true" />
+              <div>
+                <h3 class="rb-agenda__titulo">{b.titulo}</h3>
+                <p class="rb-agenda__ponentes">
+                  {b.ponentes.map((p, j) => (
+                    <>
+                      {j > 0 && <span class="rb-amp"> & </span>}
+                      {p}
+                    </>
+                  ))}
+                </p>
+              </div>
+              <span class="rb-agenda__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
 
-      <section class="rb-principal" aria-labelledby="rb-titulo">
-        <header class="rb-cabeza">
-          <p class="rb-pildora">{r.etiqueta}</p>
-          <h1 class="rb-titulo" id="rb-titulo">
-            {r.title[0]} <span class="rb-titulo__anio">{r.title[1]}</span>
-          </h1>
-          <p class="rb-sub">{r.subtitulo}</p>
-        </header>
+    <section class="rb-ponentes" id="ponentes" aria-labelledby="rb-ponentes-titulo">
+      <div class="rb-ponentes__cabeza">
+        <h2 class="rb-h2" id="rb-ponentes-titulo">{r.ponentes.titulo[0]} <span class="rb-h2__acento">{r.ponentes.titulo[1]}</span></h2>
+        <p>{r.ponentes.texto}</p>
+      </div>
+      <ul class="rb-ponentes__lista">
+        {
+          r.ponentes.lista.map((p) => (
+            <li class="rb-ponente">
+              <img src={img(`ponente-${p.foto}.webp`)} alt={p.nombre} width="640" height="800" loading="lazy" />
+              <h3>{p.nombre}</h3>
+              <p>{p.cargo}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
 
-        <ul class="rb-datos">
+    <section class="rb-confirma" aria-labelledby="rb-confirma-titulo">
+      <img class="rb-confirma__velero" src={img('hero-velero.webp')} alt="" aria-hidden="true" loading="lazy" />
+      <div class="rb-confirma__velo" aria-hidden="true"></div>
+      <div class="rb-confirma__intro">
+        <h2 class="rb-h2" id="rb-confirma-titulo">{r.confirma.titulo[0]}<br /><span class="rb-h2__acento">{r.confirma.titulo[1]}</span></h2>
+        <p class="rb-confirma__texto">{r.confirma.texto}</p>
+        <ul class="rb-confirma__datos">
           <li class="rb-dato">
-            <span class="rb-dato__icono rb-dato__icono--cal" aria-hidden="true">
-              <span class="rb-dato__mes">{r.evento.mes}</span>
-              <span class="rb-dato__dia">{r.evento.dia}</span>
-            </span>
-            <span class="rb-dato__texto">
-              <span class="rb-dato__fuerte">{r.evento.fecha}</span>
-              <span class="rb-dato__suave">{r.evento.horario}</span>
-            </span>
+            <span class="rb-icono"><svg viewBox="0 0 18 18" aria-hidden="true" set:html={iconos.fecha} /></span>
+            <span><span class="rb-dato__fuerte">{r.evento.fecha}</span><span class="rb-dato__suave">{r.evento.horarioCorto}</span></span>
           </li>
           <li class="rb-dato">
-            <span class="rb-dato__icono" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
-                <circle cx="12" cy="10" r="2.4" />
-              </svg>
-            </span>
-            <span class="rb-dato__texto">
-              <span class="rb-dato__fuerte">{r.evento.lugar}</span>
-              <span class="rb-dato__suave">{r.evento.lugarDetalle}</span>
-            </span>
+            <span class="rb-icono"><svg viewBox="0 0 18 18" aria-hidden="true" set:html={iconos.lugar} /></span>
+            <span><span class="rb-dato__fuerte">{r.evento.lugar}</span><span class="rb-dato__suave">{r.evento.direccion}</span></span>
           </li>
         </ul>
+      </div>
+      <Confirmacion />
+    </section>
 
-        <Confirmacion />
-      </section>
-    </div>
+    <footer class="rb-pie">
+      <div class="rb-pie__izq">
+        <div class="rb-nav__marcas rb-pie__marcas">
+          <img src={img('logo-revolution.svg')} alt="Revolution Inc." width="112" height="26" loading="lazy" />
+          <span class="rb-nav__div" aria-hidden="true"></span>
+          <img src={img('logo-wealth.svg')} alt="Revolution Wealth" width="129" height="13" loading="lazy" />
+        </div>
+        <p class="rb-pie__legal">{r.legal}</p>
+      </div>
+      <p class="rb-pie__marca">{r.pie}</p>
+    </footer>
   </main>
 </Base>

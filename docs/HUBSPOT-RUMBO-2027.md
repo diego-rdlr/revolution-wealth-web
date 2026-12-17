@@ -19,6 +19,7 @@ Plan completo: repo `revolution-aios` → `projects/evento-rumbo-2027/README.md`
 | Propiedad | Valor |
 |---|---|
 | `firstname`, `lastname`, `email` | lo que escribe la persona (el correo puede venir en el link) |
+| `mobilephone` | celular obligatorio, normalizado a `+52` y 10 dígitos (acepta `55 1234 5678`, `+52 1 55…`, `045 55…`). Es el número al que salen la confirmación y el recordatorio por WhatsApp |
 | `rumbo_2027_estado` | `Confirmado` o `No asistirá` |
 | `rumbo_2027_acompanante` | `Sí` o `No` (si no asiste, `No`) |
 | `rumbo_2027_nombre_acompanante` | solo si viene acompañado |
@@ -32,15 +33,16 @@ Los valores coinciden con las opciones creadas el 17-dic-2026 (revisadas por API
 
 - [x] Propiedades del grupo "Evento Rumbo 2027" (17-dic)
 - [x] Formulario "RW · Rumbo 2027 · Confirmación (web)" en HubSpot y su ID en `src/config/hubspot.ts` → `rumbo2027FormId` (17-dic)
+- [ ] **Agregar el campo `mobilephone` (Teléfono móvil) al formulario de HubSpot.** Sin él, HubSpot puede rechazar el envío o ignorar el celular. Probar con un contacto interno después de agregarlo
 - [ ] Prueba con un contacto interno: confirmar, volver a confirmar con otro acompañante, cancelar
 - [ ] Decidir el link: correo en la URL o código por invitado (abajo)
-- [ ] Datos por confirmar en `src/data/rumbo2027.ts`: horario y lugar (la invitación y el PDF de Hugo no coinciden), estacionamiento, código de vestimenta
+- [x] Datos del evento (17-dic): registro 8:00, apertura 8:30, Hotel Live Aqua Bosques, estacionamiento en el hotel o en Arcos Bosques, sin código de vestimenta, acompañante incluido
 
 ## Paso 1 · Formulario en HubSpot
 
 1. Marketing → **Formularios** → Crear formulario → **Formulario incrustado**.
 2. Nombre: `RW · Rumbo 2027 · Confirmación (web)`.
-3. Agrega estos campos (aunque la web sea la que pregunta): `firstname`, `lastname`, `email`,
+3. Agrega estos campos (aunque la web sea la que pregunta): `firstname`, `lastname`, `email`, `mobilephone`,
    `rumbo_2027_estado`, `rumbo_2027_acompanante`, `rumbo_2027_nombre_acompanante`,
    `rumbo_2027_canal`, `rumbo_2027_fecha_confirmacion`. Ninguno obligatorio en HubSpot: la web valida.
 4. Mensaje de agradecimiento: cualquiera (no se ve; la web muestra el suyo).
@@ -71,7 +73,7 @@ La página cambia el formulario por un botón hacia Luma; lo demás queda igual.
 
 ## Imágenes
 
-- La página no usa la invitación de Marisol, solo su branding: la portada (`src/components/rumbo/Portada.astro`)
-  está hecha con HTML y CSS.
+- La página es la landing de Marisol en Figma (RevolutionWealth_organico, frame 553:2). Sus imágenes viven en
+  `public/img/rumbo-2027/`: velero y brújulas de la portada y el programa, logos, y las fotos de los 6 ponentes.
 - `public/img/rumbo-2027-og.jpg`: tarjeta de 1200×630 con el mismo branding, para la vista previa del link
   en WhatsApp y correo.

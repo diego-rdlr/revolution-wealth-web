@@ -5,10 +5,23 @@
 //   (correo | whatsapp). Al leerlos se borran de la barra de direcciones para que el correo no se
 //   quede a la vista ni se comparta por accidente. Ver docs/HUBSPOT-RUMBO-2027.md (pendiente de
 //   seguridad: código por invitado en vez del correo).
-// - Envía a HubSpot: estado, nombre, correo, acompañante, canal y fecha de confirmación.
+// - Envía a HubSpot: estado, nombre, correo, celular (mobilephone, +52 y 10 dígitos), acompañante,
+//   canal y fecha de confirmación.
 
 const ZONA = 'America/Mexico_City';
 const CANALES = { correo: 'Correo', email: 'Correo', mail: 'Correo', whatsapp: 'WhatsApp', wa: 'WhatsApp' };
+
+// Celular de México: acepta "55 1234 5678", "+52 1 55...", "045 55..." y deja "+525512345678".
+// Devuelve '' si no quedan 10 dígitos.
+export const normalizaCelular = (valor) => {
+  let d = String(valor || '').replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.length === 13 && d.startsWith('521')) d = d.slice(3);
+  else if (d.length === 12 && d.startsWith('52')) d = d.slice(2);
+  else if (d.length === 13 && (d.startsWith('044') || d.startsWith('045'))) d = d.slice(3);
+  else if (d.length === 11 && d.startsWith('1')) d = d.slice(1);
+  return d.length === 10 ? `+52${d}` : '';
+};
 
 const root = document.querySelector('[data-rsvp]');
 const form = root && root.querySelector('[data-rsvp-form]');
@@ -71,6 +84,7 @@ if (root && form) {
         const v = input.value.trim();
         if (!v && input.hasAttribute('data-requerido')) msg = 'Este dato es necesario.';
         else if (v && input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = 'Revisa tu correo.';
+        else if (v && input.type === 'tel' && !normalizaCelular(v)) msg = 'Escribe tu celular a 10 dígitos.';
       }
       setError(campo, msg);
       if (msg && !primero) primero = campo;
@@ -101,6 +115,7 @@ if (root && form) {
     add('firstname', $('input[name="firstname"]').value);
     add('lastname', $('input[name="lastname"]').value);
     add('email', $('input[name="email"]').value);
+    add('mobilephone', normalizaCelular($('input[name="mobilephone"]').value));
     add('rumbo_2027_estado', estado);
     if (estado === 'Confirmado') {
       const acompanante = marcado('rumbo_2027_acompanante');

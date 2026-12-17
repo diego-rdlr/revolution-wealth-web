@@ -1,5 +1,5 @@
 ---
-// Confirmación de asistencia a Rumbo 2027 (tarjeta de registro, como la de Luma).
+// Confirmación de asistencia a Rumbo 2027 (tarjeta "Confirma tu asistencia" del Figma de Marisol).
 // Modo 'hubspot' (src/data/rumbo2027.ts): envía a la API pública de formularios de HubSpot y
 // escribe en el grupo "Evento Rumbo 2027" del contacto (por correo, así no se duplica:
 // si alguien confirma dos veces, gana la última respuesta).
@@ -34,7 +34,7 @@ const ics = {
         <form class="rb-registro__cuerpo rb-form" novalidate data-rsvp-form>
           <div class="rb-campo" data-campo="rumbo_2027_estado">
             <fieldset class="rb-grupo">
-              <legend class="rb-oculto">{f.asistencia.label}</legend>
+              <legend class="rb-label">{f.asistencia.label}</legend>
               <div class="rb-opciones">
                 <label class="rb-opcion">
                   <input type="radio" name="rumbo_2027_estado" value="Confirmado" />
@@ -51,19 +51,19 @@ const ics = {
 
           <div class="rb-fila">
             <div class="rb-campo" data-campo="firstname">
-              <label class="rb-oculto" for="rb-firstname">Nombre(s)</label>
-              <input id="rb-firstname" name="firstname" type="text" autocomplete="given-name" placeholder="Nombre(s)" data-requerido />
+              <label class="rb-label" for="rb-firstname">Nombre(s)</label>
+              <input id="rb-firstname" name="firstname" type="text" autocomplete="given-name" placeholder="Tu nombre" data-requerido />
               <p class="rb-error" data-error hidden />
             </div>
             <div class="rb-campo" data-campo="lastname">
-              <label class="rb-oculto" for="rb-lastname">Apellidos</label>
-              <input id="rb-lastname" name="lastname" type="text" autocomplete="family-name" placeholder="Apellidos" data-requerido />
+              <label class="rb-label" for="rb-lastname">Apellidos</label>
+              <input id="rb-lastname" name="lastname" type="text" autocomplete="family-name" placeholder="Tus apellidos" data-requerido />
               <p class="rb-error" data-error hidden />
             </div>
           </div>
 
           <div class="rb-campo" data-campo="email">
-            <label class="rb-oculto" for="rb-email">Correo electrónico</label>
+            <label class="rb-label" for="rb-email">Correo electrónico</label>
             <input
               id="rb-email"
               name="email"
@@ -76,11 +76,31 @@ const ics = {
             <p class="rb-error" data-error hidden />
           </div>
 
+          <div class="rb-campo" data-campo="mobilephone">
+            <label class="rb-label" for="rb-celular">{f.celular.label}</label>
+            <div class="rb-tel">
+              <span class="rb-tel__lada" aria-hidden="true">+52</span>
+              <input
+                id="rb-celular"
+                name="mobilephone"
+                type="tel"
+                autocomplete="tel-national"
+                inputmode="tel"
+                maxlength="20"
+                placeholder={f.celular.placeholder}
+                aria-describedby="rb-celular-ayuda"
+                data-requerido
+              />
+            </div>
+            <p class="rb-ayuda" id="rb-celular-ayuda">{f.celular.ayuda}</p>
+            <p class="rb-error" data-error hidden />
+          </div>
+
           <div class="rb-campo" data-campo="rumbo_2027_acompanante" data-si-confirma hidden>
             <fieldset class="rb-grupo">
               <legend class="rb-oculto">{f.acompanante.label}</legend>
               <div class="rb-linea">
-                <span class="rb-label" aria-hidden="true">{f.acompanante.label}</span>
+                <span class="rb-pregunta" aria-hidden="true">{f.acompanante.label}</span>
                 <div class="rb-opciones rb-opciones--cortas">
                   <label class="rb-opcion">
                     <input type="radio" name="rumbo_2027_acompanante" value="Sí" />
@@ -97,13 +117,13 @@ const ics = {
           </div>
 
           <div class="rb-campo" data-campo="rumbo_2027_nombre_acompanante" data-si-acompanante hidden>
-            <label class="rb-oculto" for="rb-acompanante">{f.acompanante.nombre}</label>
+            <label class="rb-label" for="rb-acompanante">{f.acompanante.nombre}</label>
             <input
               id="rb-acompanante"
               name="rumbo_2027_nombre_acompanante"
               type="text"
               autocomplete="off"
-              placeholder={f.acompanante.nombre}
+              placeholder={f.acompanante.placeholder}
               data-requerido
             />
             <p class="rb-error" data-error hidden />
@@ -126,6 +146,7 @@ const ics = {
 
           <button type="submit" class="rb-boton rb-boton--ancho" data-rsvp-boton>
             <span data-rsvp-etiqueta>{f.boton}</span>
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" /></svg>
           </button>
           <p class="rb-nota">{f.nota}</p>
         </form>
