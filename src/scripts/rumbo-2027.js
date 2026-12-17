@@ -84,7 +84,7 @@ if (root && form) {
         const v = input.value.trim();
         if (!v && input.hasAttribute('data-requerido')) msg = 'Este dato es necesario.';
         else if (v && input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = 'Revisa tu correo.';
-        else if (v && input.type === 'tel' && !normalizaCelular(v)) msg = 'Escribe tu celular a 10 dígitos.';
+        else if (v && input.type === 'tel' && !normalizaCelular(v)) msg = 'Escribe tu teléfono a 10 dígitos.';
       }
       setError(campo, msg);
       if (msg && !primero) primero = campo;
