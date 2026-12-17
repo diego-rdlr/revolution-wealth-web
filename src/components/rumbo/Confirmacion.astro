@@ -1,11 +1,10 @@
 ---
-// Confirmación de asistencia a Rumbo 2027.
+// Confirmación de asistencia a Rumbo 2027 (tarjeta de registro, como la de Luma).
 // Modo 'hubspot' (src/data/rumbo2027.ts): envía a la API pública de formularios de HubSpot y
 // escribe en el grupo "Evento Rumbo 2027" del contacto (por correo, así no se duplica:
 // si alguien confirma dos veces, gana la última respuesta).
 // Modo 'luma': cambia el formulario por un botón a la página del evento en Luma.
 // El comportamiento vive en src/scripts/rumbo-2027.js.
-import Title from '../Title.astro';
 import { rumbo2027 as r } from '../../data/rumbo2027';
 import { HUBSPOT, hubspotSubmitUrl } from '../../config/hubspot';
 
@@ -20,119 +19,134 @@ const ics = {
 };
 ---
 
-{
-  r.confirmacion.modo === 'luma' ? (
-    <div class="rb-card rb-luma">
-      <p class="rb-luma__texto">{f.luma.texto}</p>
-      <a class="rb-boton" href={r.confirmacion.lumaUrl} target="_blank" rel="noopener">
-        <span>{f.luma.boton}</span>
-        <span class="rb-boton__flecha" aria-hidden="true">→</span>
-      </a>
-    </div>
-  ) : (
-    <div class="rb-rsvp" data-rsvp data-endpoint={endpoint} data-ics={JSON.stringify(ics)}>
-      <form class="rb-card rb-form" novalidate data-rsvp-form>
-        <div class="rb-campo" data-campo="rumbo_2027_estado">
-          <fieldset class="rb-grupo">
-            <legend class="rb-label">{f.asistencia.label}</legend>
-            <div class="rb-opciones">
-              <label class="rb-opcion">
-                <input type="radio" name="rumbo_2027_estado" value="Confirmado" />
-                <span>{f.asistencia.si}</span>
-              </label>
-              <label class="rb-opcion">
-                <input type="radio" name="rumbo_2027_estado" value="No asistirá" />
-                <span>{f.asistencia.no}</span>
-              </label>
-            </div>
-          </fieldset>
-          <p class="rb-error" data-error hidden />
-        </div>
-
-        <div class="rb-fila">
-          <div class="rb-campo" data-campo="firstname">
-            <label class="rb-label" for="rb-firstname">Nombre(s)</label>
-            <input id="rb-firstname" name="firstname" type="text" autocomplete="given-name" data-requerido />
+<div class="rb-registro" id="confirmar">
+  <p class="rb-registro__cabeza">{f.titulo}</p>
+  {
+    r.confirmacion.modo === 'luma' ? (
+      <div class="rb-registro__cuerpo rb-luma">
+        <p class="rb-luma__texto">{f.luma.texto}</p>
+        <a class="rb-boton rb-boton--ancho" href={r.confirmacion.lumaUrl} target="_blank" rel="noopener">
+          {f.luma.boton}
+        </a>
+      </div>
+    ) : (
+      <div class="rb-rsvp" data-rsvp data-endpoint={endpoint} data-ics={JSON.stringify(ics)}>
+        <form class="rb-registro__cuerpo rb-form" novalidate data-rsvp-form>
+          <div class="rb-campo" data-campo="rumbo_2027_estado">
+            <fieldset class="rb-grupo">
+              <legend class="rb-oculto">{f.asistencia.label}</legend>
+              <div class="rb-opciones">
+                <label class="rb-opcion">
+                  <input type="radio" name="rumbo_2027_estado" value="Confirmado" />
+                  <span>{f.asistencia.si}</span>
+                </label>
+                <label class="rb-opcion">
+                  <input type="radio" name="rumbo_2027_estado" value="No asistirá" />
+                  <span>{f.asistencia.no}</span>
+                </label>
+              </div>
+            </fieldset>
             <p class="rb-error" data-error hidden />
           </div>
-          <div class="rb-campo" data-campo="lastname">
-            <label class="rb-label" for="rb-lastname">Apellidos</label>
-            <input id="rb-lastname" name="lastname" type="text" autocomplete="family-name" data-requerido />
+
+          <div class="rb-fila">
+            <div class="rb-campo" data-campo="firstname">
+              <label class="rb-oculto" for="rb-firstname">Nombre(s)</label>
+              <input id="rb-firstname" name="firstname" type="text" autocomplete="given-name" placeholder="Nombre(s)" data-requerido />
+              <p class="rb-error" data-error hidden />
+            </div>
+            <div class="rb-campo" data-campo="lastname">
+              <label class="rb-oculto" for="rb-lastname">Apellidos</label>
+              <input id="rb-lastname" name="lastname" type="text" autocomplete="family-name" placeholder="Apellidos" data-requerido />
+              <p class="rb-error" data-error hidden />
+            </div>
+          </div>
+
+          <div class="rb-campo" data-campo="email">
+            <label class="rb-oculto" for="rb-email">Correo electrónico</label>
+            <input
+              id="rb-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="Correo donde recibes info de Revolution Wealth"
+              data-requerido
+            />
             <p class="rb-error" data-error hidden />
           </div>
-        </div>
 
-        <div class="rb-campo" data-campo="email">
-          <label class="rb-label" for="rb-email">Correo electrónico</label>
-          <input id="rb-email" name="email" type="email" autocomplete="email" inputmode="email" data-requerido />
-          <p class="rb-ayuda">El mismo correo en el que recibes la información de Revolution Wealth.</p>
-          <p class="rb-error" data-error hidden />
-        </div>
+          <div class="rb-campo" data-campo="rumbo_2027_acompanante" data-si-confirma hidden>
+            <fieldset class="rb-grupo">
+              <legend class="rb-oculto">{f.acompanante.label}</legend>
+              <div class="rb-linea">
+                <span class="rb-label" aria-hidden="true">{f.acompanante.label}</span>
+                <div class="rb-opciones rb-opciones--cortas">
+                  <label class="rb-opcion">
+                    <input type="radio" name="rumbo_2027_acompanante" value="Sí" />
+                    <span>Sí</span>
+                  </label>
+                  <label class="rb-opcion">
+                    <input type="radio" name="rumbo_2027_acompanante" value="No" />
+                    <span>No</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+            <p class="rb-error" data-error hidden />
+          </div>
 
-        <div class="rb-campo" data-campo="rumbo_2027_acompanante" data-si-confirma hidden>
-          <fieldset class="rb-grupo">
-            <legend class="rb-label">{f.acompanante.label}</legend>
-            <div class="rb-opciones rb-opciones--cortas">
-              <label class="rb-opcion">
-                <input type="radio" name="rumbo_2027_acompanante" value="Sí" />
-                <span>Sí</span>
-              </label>
-              <label class="rb-opcion">
-                <input type="radio" name="rumbo_2027_acompanante" value="No" />
-                <span>No</span>
-              </label>
-            </div>
-          </fieldset>
-          <p class="rb-error" data-error hidden />
-        </div>
+          <div class="rb-campo" data-campo="rumbo_2027_nombre_acompanante" data-si-acompanante hidden>
+            <label class="rb-oculto" for="rb-acompanante">{f.acompanante.nombre}</label>
+            <input
+              id="rb-acompanante"
+              name="rumbo_2027_nombre_acompanante"
+              type="text"
+              autocomplete="off"
+              placeholder={f.acompanante.nombre}
+              data-requerido
+            />
+            <p class="rb-error" data-error hidden />
+          </div>
 
-        <div class="rb-campo" data-campo="rumbo_2027_nombre_acompanante" data-si-acompanante hidden>
-          <label class="rb-label" for="rb-acompanante">{f.acompanante.nombre}</label>
-          <input id="rb-acompanante" name="rumbo_2027_nombre_acompanante" type="text" autocomplete="off" data-requerido />
-          <p class="rb-error" data-error hidden />
-        </div>
+          <div class="rb-campo" data-campo="privacidad" data-consentimiento={f.privacidad.texto}>
+            <label class="rb-check">
+              <input type="checkbox" name="privacidad" />
+              <span>
+                {f.privacidad.texto}{' '}
+                <a href={f.privacidad.href} target="_blank" rel="noopener">
+                  Ver aviso
+                </a>
+              </span>
+            </label>
+            <p class="rb-error" data-error hidden />
+          </div>
 
-        <div class="rb-campo" data-campo="privacidad" data-consentimiento={f.privacidad.texto}>
-          <label class="rb-check">
-            <input type="checkbox" name="privacidad" />
-            <span>
-              {f.privacidad.texto}{' '}
-              <a href={f.privacidad.href} target="_blank" rel="noopener">
-                Ver aviso de privacidad
-              </a>
-            </span>
-          </label>
-          <p class="rb-error" data-error hidden />
-        </div>
+          <p class="rb-fallo" data-rsvp-fallo hidden>{f.error}</p>
 
-        <p class="rb-fallo" data-rsvp-fallo hidden>{f.error}</p>
-
-        <div class="rb-enviar">
-          <button type="submit" class="rb-boton" data-rsvp-boton>
+          <button type="submit" class="rb-boton rb-boton--ancho" data-rsvp-boton>
             <span data-rsvp-etiqueta>{f.boton}</span>
-            <span class="rb-boton__flecha" aria-hidden="true">→</span>
           </button>
           <p class="rb-nota">{f.nota}</p>
-        </div>
-      </form>
+        </form>
 
-      <div class="rb-card rb-gracias" data-rsvp-gracias="si" hidden tabindex="-1">
-        <span class="rb-sello" aria-hidden="true"></span>
-        <Title lines={r.gracias.si.title} as="h2" />
-        <p>{r.gracias.si.texto}</p>
-        <button type="button" class="rb-boton rb-boton--contorno" data-rsvp-ics>
-          <span>{r.gracias.calendario}</span>
-          <span class="rb-boton__flecha" aria-hidden="true">↓</span>
-        </button>
+        <div class="rb-registro__cuerpo rb-gracias" data-rsvp-gracias="si" hidden tabindex="-1">
+          <span class="rb-sello" aria-hidden="true" />
+          <p class="rb-gracias__titulo">{r.gracias.si.title}</p>
+          <p>{r.gracias.si.texto}</p>
+          <button type="button" class="rb-boton rb-boton--contorno rb-boton--ancho" data-rsvp-ics>
+            {r.gracias.calendario}
+          </button>
+        </div>
+        <div class="rb-registro__cuerpo rb-gracias" data-rsvp-gracias="no" hidden tabindex="-1">
+          <span class="rb-sello" aria-hidden="true" />
+          <p class="rb-gracias__titulo">{r.gracias.no.title}</p>
+          <p>{r.gracias.no.texto}</p>
+        </div>
       </div>
-      <div class="rb-card rb-gracias" data-rsvp-gracias="no" hidden tabindex="-1">
-        <span class="rb-sello" aria-hidden="true"></span>
-        <Title lines={r.gracias.no.title} as="h2" />
-        <p>{r.gracias.no.texto}</p>
-      </div>
-    </div>
-  )
-}
+    )
+  }
+</div>
 
 <script>
   import '../../scripts/rumbo-2027.js';

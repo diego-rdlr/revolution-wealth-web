@@ -1,69 +1,85 @@
 ---
 // /wealth/rumbo-2027 · Rumbo 2027, evento privado de Revolution Wealth (miércoles 20 de enero de 2027).
-// La portada recrea la invitación de Marisol Gudiño (velero + brújula); abajo, la confirmación
-// de asistencia, que escribe en HubSpot (grupo "Evento Rumbo 2027"; ver docs/HUBSPOT-RUMBO-2027.md).
+// Página de evento tipo Luma: en compu cabe en una sola pantalla (portada y detalles a la izquierda,
+// título, fecha, lugar y confirmación a la derecha); en celular va todo en una columna.
+// Lleva el branding de la invitación de Marisol Gudiño (Rumbo 2027 · Visión de mercado), no la invitación.
+// La confirmación escribe en HubSpot (grupo "Evento Rumbo 2027"; ver docs/HUBSPOT-RUMBO-2027.md).
 // Texto y datos del evento: src/data/rumbo2027.ts. Estilos: src/styles/rumbo-2027.css.
 import '@fontsource/source-serif-4/300-italic.css';
 import '../styles/rumbo-2027.css';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-import Kicker from '../components/Kicker.astro';
-import Title from '../components/Title.astro';
+import Portada from '../components/rumbo/Portada.astro';
 import Confirmacion from '../components/rumbo/Confirmacion.astro';
-import { u } from '../config/base';
 import { rumbo2027 as r } from '../data/rumbo2027';
 ---
 
 <Base title={r.meta.title} description={r.meta.description} image={r.meta.image}>
   <Nav />
-  <main class="rumbo">
-    <section class="rb-hero theme-dark" aria-labelledby="rb-titulo">
-      <div class="rb-hero__foto" aria-hidden="true">
-        <img src={u('/img/rumbo-2027-velero.webp')} alt="" width="475" height="1460" fetchpriority="high" />
-      </div>
-      <div class="rb-hero__marco" aria-hidden="true"></div>
+  <main class="rumbo theme-dark">
+    <div class="rb-evento">
+      <aside class="rb-lado">
+        <Portada />
 
-      <div class="container rb-hero__texto">
-        <p class="rb-hero__kicker">{r.kicker}</p>
-        <h1 class="rb-hero__titulo" id="rb-titulo">
-          <span>{r.title[0]}</span>
-          <span class="rb-hero__anio">{r.title[1]}</span>
-        </h1>
-        <p class="rb-hero__sub">{r.subtitulo}</p>
-        <div class="rb-hero__datos">
-          <p class="rb-hero__fecha">{r.evento.fecha}</p>
-          <p class="rb-hero__lugar">{r.evento.lugar}</p>
-          <p class="rb-hero__hora">{r.evento.horario}</p>
+        <div class="rb-bloque rb-presenta">
+          <p class="rb-bloque__titulo">Presenta</p>
+          <p class="rb-presenta__nombre">{r.presenta}</p>
         </div>
-        <a class="rb-boton rb-hero__cta" href="#confirmar">
-          <span>Confirmar asistencia</span>
-          <span class="rb-boton__flecha" aria-hidden="true">↓</span>
-        </a>
-      </div>
-    </section>
 
-    <section class="rb-confirmar theme-dark" id="confirmar" aria-labelledby="rb-confirmar-titulo">
-      <div class="container rb-confirmar__grid">
-        <div class="rb-confirmar__intro">
-          <Kicker text={r.form.kicker} />
-          <Title lines={r.form.titulo} as="h2" id="rb-confirmar-titulo" />
-          <p class="rb-confirmar__lede">{r.lede}</p>
-          <dl class="rb-logistica">
+        <div class="rb-bloque rb-acerca">
+          <p class="rb-bloque__titulo">Acerca del evento</p>
+          <p class="rb-acerca__texto">{r.lede}</p>
+          <dl class="rb-detalles">
             {
-              r.logistica.map((l) => (
-                <div class:list={['rb-logistica__fila', { 'is-pendiente': l.valor === 'Por confirmar' }]}>
-                  <dt>{l.label}</dt>
-                  <dd>{l.valor}</dd>
+              r.detalles.map((d) => (
+                <div class:list={['rb-detalles__fila', { 'is-pendiente': d.valor === 'Por confirmar' }]}>
+                  <dt>{d.label}</dt>
+                  <dd>{d.valor}</dd>
                 </div>
               ))
             }
           </dl>
-          <p class="rb-confirmar__nota">{r.notaLogistica}</p>
         </div>
+
+        <p class="rb-legal">{r.legal}</p>
+      </aside>
+
+      <section class="rb-principal" aria-labelledby="rb-titulo">
+        <header class="rb-cabeza">
+          <p class="rb-pildora">{r.etiqueta}</p>
+          <h1 class="rb-titulo" id="rb-titulo">
+            {r.title[0]} <span class="rb-titulo__anio">{r.title[1]}</span>
+          </h1>
+          <p class="rb-sub">{r.subtitulo}</p>
+        </header>
+
+        <ul class="rb-datos">
+          <li class="rb-dato">
+            <span class="rb-dato__icono rb-dato__icono--cal" aria-hidden="true">
+              <span class="rb-dato__mes">{r.evento.mes}</span>
+              <span class="rb-dato__dia">{r.evento.dia}</span>
+            </span>
+            <span class="rb-dato__texto">
+              <span class="rb-dato__fuerte">{r.evento.fecha}</span>
+              <span class="rb-dato__suave">{r.evento.horario}</span>
+            </span>
+          </li>
+          <li class="rb-dato">
+            <span class="rb-dato__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+                <circle cx="12" cy="10" r="2.4" />
+              </svg>
+            </span>
+            <span class="rb-dato__texto">
+              <span class="rb-dato__fuerte">{r.evento.lugar}</span>
+              <span class="rb-dato__suave">{r.evento.lugarDetalle}</span>
+            </span>
+          </li>
+        </ul>
+
         <Confirmacion />
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
-  <Footer />
 </Base>

@@ -71,6 +71,7 @@ La página cambia el formulario por un botón hacia Luma; lo demás queda igual.
 
 ## Imágenes
 
-- `public/img/rumbo-2027-velero.webp`: recorte del velero de la invitación de Marisol (provisional;
-  conviene la foto original en alta).
-- `public/img/rumbo-2027-invitacion.jpg`: la invitación completa, para la vista previa del link en WhatsApp.
+- La página no usa la invitación de Marisol, solo su branding: la portada (`src/components/rumbo/Portada.astro`)
+  está hecha con HTML y CSS.
+- `public/img/rumbo-2027-og.jpg`: tarjeta de 1200×630 con el mismo branding, para la vista previa del link
+  en WhatsApp y correo.

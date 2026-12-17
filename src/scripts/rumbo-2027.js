@@ -137,7 +137,7 @@ if (root && form) {
       gracias.hidden = false;
       gracias.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
       gracias.focus();
-      root.scrollIntoView({ block: 'start' });
+      root.scrollIntoView({ block: 'nearest' });
     } catch (err) {
       console.error(err);
       fallo.hidden = false;

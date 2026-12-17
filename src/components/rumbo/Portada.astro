@@ -1,0 +1,40 @@
+---
+// Portada de la página (como la imagen de portada de un evento en Luma), hecha solo con el
+// branding de la invitación de Marisol: fondo noche, anillo de brújula, "Rumbo 2027" y
+// "Visión de mercado". Es HTML y CSS, no una imagen, así que se ve nítida en cualquier pantalla.
+import { u } from '../../config/base';
+import { rumbo2027 as r } from '../../data/rumbo2027';
+
+const marcas = Array.from({ length: 72 }, (_, i) => i * 5);
+---
+
+<div class="rb-portada" aria-hidden="true">
+  <svg class="rb-portada__brujula" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="92" />
+    <circle cx="100" cy="100" r="70" class="rb-portada__anillo2" />
+    {
+      marcas.map((g) => (
+        <line
+          x1="100"
+          y1={g % 45 === 0 ? 2 : 6}
+          x2="100"
+          y2={g % 45 === 0 ? 18 : 12}
+          transform={`rotate(${g} 100 100)`}
+          class={g % 90 === 0 ? 'is-norte' : undefined}
+        />
+      ))
+    }
+    <path d="M100 30 L106 100 L100 170 L94 100 Z" class="rb-portada__aguja" />
+  </svg>
+  <div class="rb-portada__texto">
+    <p class="rb-portada__kicker">{r.kicker}</p>
+    <p class="rb-portada__titulo">
+      <span>{r.title[0]}</span>
+      <span class="rb-portada__anio">{r.title[1]}</span>
+    </p>
+    <p class="rb-portada__sub">{r.subtitulo}</p>
+  </div>
+  <div class="rb-portada__pie">
+    <img src={u('/img/logo-rwm-blanco.png')} alt="" width="181" height="18" />
+  </div>
+</div>
