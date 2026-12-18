@@ -35,7 +35,7 @@ export const rumbo2027 = {
   },
 
   intro: {
-    titulo: ['Un momento para', 'mirar 2027', 'con rumbo claro.'],
+    titulo: ['Un momento de', 'análisis', 'para mirar 2027', 'con rumbo claro.'],
     lead: 'Reunimos a nuestros clientes para compartir nuestra visión de mercado para el año que empieza.',
     texto:
       'El comité de inversión, Revolution Capital y los fundadores de Revolution Inc. te contarán qué esperamos de los mercados y cómo nos estamos preparando para cuidar y hacer crecer tu patrimonio.',
@@ -99,7 +99,7 @@ export const rumbo2027 = {
       placeholder: '10 dígitos',
       ayuda: 'Por aquí te mandamos la confirmación y el recordatorio.',
     },
-    acompanante: { label: '¿Vienes con acompañante?', nombre: 'Nombre de tu acompañante', placeholder: 'Correo de tu acompañante' },
+    acompanante: { label: '¿Vienes con acompañante?', nombre: 'Correo de tu acompañante', placeholder: 'Correo de tu acompañante' },
     privacidad: {
       texto: 'Acepto el aviso de privacidad y autorizo a Revolution Wealth Management a usar mis datos para organizar el evento.',
       href: 'https://revoluciondelariqueza.com/aviso-de-privacidad/',

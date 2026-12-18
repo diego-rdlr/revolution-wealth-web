@@ -77,7 +77,7 @@ const flecha = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stro
 
     <section class="rb-intro" id="evento" aria-labelledby="rb-intro-titulo">
       <h2 class="rb-h2" id="rb-intro-titulo">
-        {r.intro.titulo[0]}<br />{r.intro.titulo[1]}<br /><span class="rb-h2__acento">{r.intro.titulo[2]}</span>
+        {r.intro.titulo.slice(0, -1).map((l) => (<>{l}<br /></>))}<span class="rb-h2__acento">{r.intro.titulo.at(-1)}</span>
       </h2>
       <div class="rb-intro__cuerpo">
         <p class="rb-intro__lead">{r.intro.lead}</p>
