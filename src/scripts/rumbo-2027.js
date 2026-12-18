@@ -1,0 +1,192 @@
+// Rumbo 2027 · comportamiento del formulario de confirmación (src/components/rumbo/Confirmacion.astro).
+// JavaScript simple a propósito (sin tipos): se puede probar fuera de Astro.
+//
+// - Prellenado desde el link de la invitación: ?email= (o ?correo=), ?nombre=, ?apellido= y ?canal=
+//   (correo | whatsapp). Al leerlos se borran de la barra de direcciones para que el correo no se
+//   quede a la vista ni se comparta por accidente. Ver docs/HUBSPOT-RUMBO-2027.md (pendiente de
+//   seguridad: código por invitado en vez del correo).
+// - Envía a HubSpot: estado, nombre, correo, celular (mobilephone, +52 y 10 dígitos), acompañante,
+//   canal y fecha de confirmación.
+
+const ZONA = 'America/Mexico_City';
+const CANALES = { correo: 'Correo', email: 'Correo', mail: 'Correo', whatsapp: 'WhatsApp', wa: 'WhatsApp' };
+
+// Celular de México: acepta "55 1234 5678", "+52 1 55...", "045 55..." y deja "+525512345678".
+// Devuelve '' si no quedan 10 dígitos.
+export const normalizaCelular = (valor) => {
+  let d = String(valor || '').replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.length === 13 && d.startsWith('521')) d = d.slice(3);
+  else if (d.length === 12 && d.startsWith('52')) d = d.slice(2);
+  else if (d.length === 13 && (d.startsWith('044') || d.startsWith('045'))) d = d.slice(3);
+  else if (d.length === 11 && d.startsWith('1')) d = d.slice(1);
+  return d.length === 10 ? `+52${d}` : '';
+};
+
+const root = document.querySelector('[data-rsvp]');
+const form = root && root.querySelector('[data-rsvp-form]');
+
+if (root && form) {
+  const $ = (sel) => form.querySelector(sel);
+  const boton = root.querySelector('[data-rsvp-boton]');
+  const etiqueta = root.querySelector('[data-rsvp-etiqueta]');
+  const fallo = root.querySelector('[data-rsvp-fallo]');
+  const textoBoton = etiqueta.textContent;
+
+  // ——— Prellenado desde el link ———
+  const params = new URLSearchParams(location.search);
+  const pon = (name, valor) => {
+    const el = $(`input[name="${name}"]`);
+    if (el && valor && !el.value) el.value = valor.trim();
+  };
+  pon('email', params.get('email') || params.get('correo'));
+  pon('firstname', params.get('nombre'));
+  pon('lastname', params.get('apellido'));
+  const canal = CANALES[(params.get('canal') || '').toLowerCase()] || '';
+  if ([...params.keys()].some((k) => ['email', 'correo', 'nombre', 'apellido', 'canal'].includes(k))) {
+    ['email', 'correo', 'nombre', 'apellido', 'canal'].forEach((k) => params.delete(k));
+    const resto = params.toString();
+    history.replaceState(null, '', location.pathname + (resto ? `?${resto}` : '') + location.hash);
+  }
+
+  // ——— Campos que dependen de otra respuesta ———
+  const marcado = (name) => (form.querySelector(`input[name="${name}"]:checked`) || {}).value || '';
+  const sync = () => {
+    const confirma = marcado('rumbo_2027_estado') === 'Confirmado';
+    form.querySelectorAll('[data-si-confirma]').forEach((el) => (el.hidden = !confirma));
+    const conAcompanante = confirma && marcado('rumbo_2027_acompanante') === 'Sí';
+    form.querySelectorAll('[data-si-acompanante]').forEach((el) => (el.hidden = !conAcompanante));
+  };
+  form.addEventListener('change', sync);
+
+  // ——— Validación ———
+  const visible = (el) => !el.closest('[data-campo][hidden]');
+  const setError = (campo, msg) => {
+    const p = campo.querySelector('[data-error]');
+    if (p) {
+      p.textContent = msg;
+      p.hidden = !msg;
+    }
+    campo.classList.toggle('is-error', Boolean(msg));
+  };
+  const valida = () => {
+    let primero = null;
+    form.querySelectorAll('[data-campo]').forEach((campo) => {
+      if (!visible(campo)) return setError(campo, '');
+      let msg = '';
+      const radios = campo.querySelectorAll('input[type=radio]');
+      const input = campo.querySelector('input:not([type=radio])');
+      if (radios.length) {
+        if (![...radios].some((r) => r.checked)) msg = 'Elige una opción.';
+      } else if (input && input.type === 'checkbox') {
+        if (!input.checked) msg = 'Necesitamos tu autorización para continuar.';
+      } else if (input) {
+        const v = input.value.trim();
+        if (!v && input.hasAttribute('data-requerido')) msg = 'Este dato es necesario.';
+        else if (v && input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = 'Revisa tu correo.';
+        else if (v && input.type === 'tel' && !normalizaCelular(v)) msg = 'Escribe tu teléfono a 10 dígitos.';
+      }
+      setError(campo, msg);
+      if (msg && !primero) primero = campo;
+    });
+    if (primero) primero.querySelector('input').focus();
+    return !primero;
+  };
+  const limpia = (e) => {
+    const campo = e.target.closest('[data-campo]');
+    if (campo && campo.classList.contains('is-error')) setError(campo, '');
+  };
+  form.addEventListener('input', limpia);
+  form.addEventListener('change', limpia);
+
+  // ——— Fecha de confirmación: el día de hoy en México, como medianoche UTC en milisegundos (formato de HubSpot) ———
+  const hoyHubSpot = () => {
+    const [y, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: ZONA }).format(new Date()).split('-').map(Number);
+    return String(Date.UTC(y, m - 1, d));
+  };
+
+  // ——— Envío a HubSpot ———
+  const cookie = (n) => (document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')) || [])[1];
+  const envia = async () => {
+    const endpoint = root.dataset.endpoint;
+    const estado = marcado('rumbo_2027_estado');
+    const fields = [];
+    const add = (name, value) => value && fields.push({ objectTypeId: '0-1', name, value: String(value).trim() });
+    add('firstname', $('input[name="firstname"]').value);
+    add('lastname', $('input[name="lastname"]').value);
+    add('email', $('input[name="email"]').value);
+    add('mobilephone', normalizaCelular($('input[name="mobilephone"]').value));
+    add('rumbo_2027_estado', estado);
+    if (estado === 'Confirmado') {
+      const acompanante = marcado('rumbo_2027_acompanante');
+      add('rumbo_2027_acompanante', acompanante);
+      if (acompanante === 'Sí') add('rumbo_2027_nombre_acompanante', $('input[name="rumbo_2027_nombre_acompanante"]').value);
+    } else {
+      add('rumbo_2027_acompanante', 'No');
+    }
+    add('rumbo_2027_canal', canal);
+    add('rumbo_2027_fecha_confirmacion', hoyHubSpot());
+    const body = {
+      fields,
+      context: { hutk: cookie('hubspotutk'), pageUri: location.origin + location.pathname, pageName: document.title },
+      legalConsentOptions: {
+        consent: { consentToProcess: true, text: form.querySelector('[data-consentimiento]').dataset.consentimiento },
+      },
+    };
+    if (!endpoint) throw new Error('Formulario de HubSpot sin conectar (rumbo2027FormId vacío en src/config/hubspot.ts)');
+    const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(`HubSpot respondió ${r.status}: ${await r.text()}`);
+    return estado;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!valida()) return;
+    boton.disabled = true;
+    etiqueta.textContent = 'Enviando…';
+    fallo.hidden = true;
+    try {
+      const estado = await envia();
+      form.hidden = true;
+      const gracias = root.querySelector(`[data-rsvp-gracias="${estado === 'Confirmado' ? 'si' : 'no'}"]`);
+      gracias.hidden = false;
+      gracias.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+      gracias.focus();
+      root.scrollIntoView({ block: 'nearest' });
+    } catch (err) {
+      console.error(err);
+      fallo.hidden = false;
+      etiqueta.textContent = textoBoton;
+      boton.disabled = false;
+    }
+  });
+
+  // ——— Agregar al calendario (.ics) ———
+  const ics = JSON.parse(root.dataset.ics || '{}');
+  const icsFecha = (iso) => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const icsTexto = (t) => String(t).replace(/[\\,;]/g, (c) => '\\' + c);
+  root.querySelector('[data-rsvp-ics]')?.addEventListener('click', () => {
+    const contenido = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Revolution Wealth//Rumbo 2027//ES',
+      'BEGIN:VEVENT',
+      `UID:rumbo-2027@revolution.inc`,
+      `DTSTAMP:${icsFecha(new Date().toISOString())}`,
+      `DTSTART:${icsFecha(ics.inicio)}`,
+      `DTEND:${icsFecha(ics.fin)}`,
+      `SUMMARY:${icsTexto(ics.titulo)}`,
+      `LOCATION:${icsTexto(ics.lugar)}`,
+      `DESCRIPTION:${icsTexto(ics.descripcion)}`,
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([contenido], { type: 'text/calendar;charset=utf-8' }));
+    a.download = 'rumbo-2027.ics';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  sync();
+}
