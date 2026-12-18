@@ -806,6 +806,78 @@
   color: var(--silver);
 }
 
+/* ——— Tarjeta clara (pedido de Pili, 18-dic): fondo casi blanco, texto oscuro y botón de enviar en azul.
+   Se redefinen las variables solo dentro de la tarjeta para no tocar el resto de la página. ——— */
+.rb-registro {
+  --paper: #15171a;
+  --mist: #5b6169;
+  --dim: #8b9098;
+  --silver: #3a3f45;
+  --rb-hielo: #3d5a73;
+  --rb-campo: #ffffff;
+  --rb-borde-campo: #d6d9dd;
+  --rb-error: #b4472f;
+  --rb-azul: #1f4f8f;
+  border-color: rgba(255, 255, 255, 0.7);
+  background: #f7f6f2;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: var(--paper);
+}
+.rb-registro__cabeza {
+  border-bottom-color: #e3e1db;
+  background: #edece7;
+  color: var(--rb-hielo);
+}
+.rb-registro .rb-form input[type='text'],
+.rb-registro .rb-form input[type='email'],
+.rb-registro .rb-form input[type='tel'],
+.rb-registro .rb-tel__lada {
+  color-scheme: light;
+}
+.rb-registro .rb-form input:focus {
+  background: #ffffff;
+}
+.rb-registro .rb-tel__lada option {
+  background: #ffffff;
+  color: var(--paper);
+}
+.rb-registro .rb-opcion::before {
+  border-color: rgba(0, 0, 0, 0.3);
+}
+.rb-registro .rb-opcion:hover {
+  border-color: rgba(0, 0, 0, 0.28);
+}
+.rb-registro .rb-opcion:has(input:checked) {
+  background: rgba(61, 90, 115, 0.08);
+}
+.rb-registro .rb-campo.is-error input[type='text'],
+.rb-registro .rb-campo.is-error input[type='email'],
+.rb-registro .rb-campo.is-error input[type='tel'],
+.rb-registro .rb-campo.is-error .rb-opcion {
+  border-color: rgba(180, 71, 47, 0.6);
+}
+.rb-registro .rb-boton {
+  border-color: var(--rb-azul);
+  background: var(--rb-azul);
+  color: #ffffff;
+}
+.rb-registro .rb-boton:hover {
+  border-color: #183f74;
+  background: #183f74;
+}
+.rb-registro .rb-boton--contorno {
+  border-color: var(--rb-azul);
+  background: transparent;
+  color: var(--rb-azul);
+}
+.rb-registro .rb-boton--contorno:hover {
+  background: rgba(31, 79, 143, 0.08);
+}
+.rb-registro .rb-sello {
+  box-shadow: 0 0 0 7px rgba(61, 90, 115, 0.15);
+}
+
 /* ——— Pie ——— */
 .rb-pie {
   display: flex;

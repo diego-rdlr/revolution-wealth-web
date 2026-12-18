@@ -42,7 +42,7 @@ export const rumbo2027 = {
     detalles: [
       { label: 'Presenta', valor: 'Revolution Wealth' },
       { label: 'Formato', valor: 'Presencial, con desayuno' },
-      { label: 'Acompañante', valor: 'Puedes venir con una persona', nota: 'Registra su nombre en el formulario' },
+      { label: 'Acompañante', valor: 'Puedes venir con una persona', nota: 'Registra sus datos en el formulario' },
     ] as { label: string; valor: string; nota?: string }[],
   },
 
@@ -109,7 +109,14 @@ export const rumbo2027 = {
       ] as [string, string][],
       ayuda: 'Por aquí te mandamos la confirmación y el recordatorio.',
     },
-    acompanante: { label: '¿Vienes con acompañante?', nombre: 'Correo de tu acompañante', placeholder: 'Correo de tu acompañante' },
+    acompanante: {
+      label: '¿Vienes con acompañante?',
+      nombre: 'Nombre de tu acompañante',
+      nombrePlaceholder: 'Nombre y apellido',
+      correo: 'Correo de tu acompañante',
+      correoPlaceholder: 'Correo de tu acompañante',
+      telefono: 'Teléfono de tu acompañante',
+    },
     privacidad: {
       texto: 'Acepto el aviso de privacidad y autorizo a Revolution Wealth Management a usar mis datos para organizar el evento.',
       href: 'https://revoluciondelariqueza.com/aviso-de-privacidad/',
