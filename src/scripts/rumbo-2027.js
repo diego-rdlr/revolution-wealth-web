@@ -5,7 +5,7 @@
 //   (correo | whatsapp). Al leerlos se borran de la barra de direcciones para que el correo no se
 //   quede a la vista ni se comparta por accidente. Ver docs/HUBSPOT-RUMBO-2027.md (pendiente de
 //   seguridad: código por invitado en vez del correo).
-// - Envía a HubSpot: estado, nombre, correo, celular (mobilephone, +52 y 10 dígitos), acompañante,
+// - Envía a HubSpot: estado, nombre, correo, teléfono (mobilephone, con la lada del país elegida), acompañante,
 //   canal y fecha de confirmación.
 
 const ZONA = 'America/Mexico_City';
@@ -23,11 +23,30 @@ export const normalizaCelular = (valor) => {
   return d.length === 10 ? `+52${d}` : '';
 };
 
+// Teléfono con lada del país. México se normaliza a +52 y 10 dígitos; el resto queda
+// como +<lada><número> con 6 a 14 dígitos. Devuelve '' si no es válido.
+export const normalizaTelefono = (valor, codigo = '52') => {
+  if (codigo === '52') return normalizaCelular(valor);
+  let d = String(valor || '').replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith(codigo) && d.length - codigo.length >= 6) d = d.slice(codigo.length);
+  return d.length >= 6 && d.length <= 14 ? `+${codigo}${d}` : '';
+};
+
 const root = document.querySelector('[data-rsvp]');
 const form = root && root.querySelector('[data-rsvp-form]');
 
 if (root && form) {
   const $ = (sel) => form.querySelector(sel);
+  const lada = $('[data-lada]');
+  const codigoLada = () => (lada ? lada.selectedOptions[0].dataset.codigo : '52');
+  if (lada) {
+    lada.addEventListener('change', () => {
+      const tel = $('input[name="mobilephone"]');
+      tel.placeholder = lada.selectedOptions[0].dataset.placeholder;
+      tel.focus();
+    });
+  }
   const boton = root.querySelector('[data-rsvp-boton]');
   const etiqueta = root.querySelector('[data-rsvp-etiqueta]');
   const fallo = root.querySelector('[data-rsvp-fallo]');
@@ -84,7 +103,8 @@ if (root && form) {
         const v = input.value.trim();
         if (!v && input.hasAttribute('data-requerido')) msg = 'Este dato es necesario.';
         else if (v && input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = 'Revisa tu correo.';
-        else if (v && input.type === 'tel' && !normalizaCelular(v)) msg = 'Escribe tu teléfono a 10 dígitos.';
+        else if (v && input.type === 'tel' && !normalizaTelefono(v, codigoLada()))
+          msg = codigoLada() === '52' ? 'Escribe tu teléfono a 10 dígitos.' : 'Revisa tu teléfono.';
       }
       setError(campo, msg);
       if (msg && !primero) primero = campo;
@@ -115,7 +135,7 @@ if (root && form) {
     add('firstname', $('input[name="firstname"]').value);
     add('lastname', $('input[name="lastname"]').value);
     add('email', $('input[name="email"]').value);
-    add('mobilephone', normalizaCelular($('input[name="mobilephone"]').value));
+    add('mobilephone', normalizaTelefono($('input[name="mobilephone"]').value, codigoLada()));
     add('rumbo_2027_estado', estado);
     if (estado === 'Confirmado') {
       const acompanante = marcado('rumbo_2027_acompanante');
