@@ -34,8 +34,9 @@ const outlook = (host: string) =>
     body: descripcion,
   }).toString();
 
-/** Outlook en la web para cuentas personales (hotmail, outlook, live). */
+/** Outlook en la web: cuentas personales (hotmail, outlook, live) y de trabajo (Microsoft 365). */
 export const outlookPersonalUrl = outlook('outlook.live.com');
+export const outlookTrabajoUrl = outlook('outlook.office.com');
 
 const texto = (t: string) => t.replace(/[\\,;]/g, (c) => '\\' + c);
 

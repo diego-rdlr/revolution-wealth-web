@@ -183,24 +183,49 @@ if (root && form) {
 
   // ——— Agregar al calendario ———
   // Una página web no puede saber qué apps de calendario tiene la persona, así que se decide así:
-  // 1) por el correo que escribió: gmail → Google Calendar; hotmail/outlook/live → Outlook web;
-  //    icloud/me/mac → archivo .ics (Calendario de Apple);
-  // 2) si es correo de empresa u otro, por el dispositivo: Android → Google Calendar;
-  //    iPhone, iPad, Mac, Windows y el resto → archivo .ics, que abre el calendario de
-  //    siempre del equipo (Calendario de Apple u Outlook).
+  // 1) Correo personal: gmail → Google Calendar; hotmail/outlook/live → Outlook web;
+  //    icloud/me/mac → archivo .ics (Calendario de Apple).
+  // 2) Correo de empresa: se consulta el registro MX del dominio (DNS público de Cloudflare).
+  //    Si la empresa usa Google Workspace → Google Calendar; si usa Microsoft 365 → Outlook web.
+  //    La consulta se hace en cuanto escribe su correo, para que el clic abra al instante.
+  // 3) Si no se sabe: Android → Google Calendar; iPhone, iPad, Mac, Windows → archivo .ics,
+  //    que en iPhone abre directo "Agregar evento" y en compu el calendario de siempre.
   const cal = root.querySelector('[data-cal]');
+  const correoInput = form.querySelector('input[name="email"]');
+  const dominioCorreo = () => ((correoInput?.value || '').trim().toLowerCase().split('@')[1] || '');
+  const PERSONALES = /^(gmail|googlemail|hotmail|outlook|live|msn|icloud|me|mac|yahoo|ymail|aol|protonmail|proton)\./;
+  const proveedores = {};
+  const consultaProveedor = async () => {
+    const dominio = dominioCorreo();
+    if (!dominio || PERSONALES.test(dominio) || dominio in proveedores) return;
+    proveedores[dominio] = '';
+    try {
+      const res = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(dominio)}&type=MX`, {
+        headers: { accept: 'application/dns-json' },
+      });
+      const mx = ((await res.json()).Answer || []).map((a) => String(a.data).toLowerCase()).join(' ');
+      if (/google\.com|googlemail\.com/.test(mx)) proveedores[dominio] = 'google';
+      else if (/outlook\.com|office365|microsoft/.test(mx)) proveedores[dominio] = 'outlook-trabajo';
+    } catch {
+      /* sin DNS: se usa el respaldo por equipo */
+    }
+  };
+  correoInput?.addEventListener('change', consultaProveedor);
+  form.addEventListener('submit', consultaProveedor);
+
   const destinoCalendario = () => {
-    const correo = (form.querySelector('input[name="email"]')?.value || '').trim().toLowerCase();
-    const dominio = correo.split('@')[1] || '';
+    const dominio = dominioCorreo();
     if (/^(gmail|googlemail)\./.test(dominio)) return 'google';
     if (/^(hotmail|outlook|live|msn)\./.test(dominio)) return 'outlook';
     if (/^(icloud|me|mac)\.com$/.test(dominio)) return 'ics';
+    if (proveedores[dominio]) return proveedores[dominio];
     return /android/i.test(navigator.userAgent) ? 'google' : 'ics';
   };
+  const URLS = { google: 'calGoogle', outlook: 'calOutlook', 'outlook-trabajo': 'calOutlookTrabajo' };
   cal?.addEventListener('click', () => {
     const destino = destinoCalendario();
     if (destino === 'ics') window.location.href = cal.dataset.calIcs;
-    else window.open(destino === 'google' ? cal.dataset.calGoogle : cal.dataset.calOutlook, '_blank', 'noopener');
+    else window.open(cal.dataset[URLS[destino]], '_blank', 'noopener');
   });
 
   sync();
