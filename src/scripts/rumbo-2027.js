@@ -181,31 +181,26 @@ if (root && form) {
     }
   });
 
-  // ——— Agregar al calendario (.ics) ———
-  const ics = JSON.parse(root.dataset.ics || '{}');
-  const icsFecha = (iso) => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const icsTexto = (t) => String(t).replace(/[\\,;]/g, (c) => '\\' + c);
-  root.querySelector('[data-rsvp-ics]')?.addEventListener('click', () => {
-    const contenido = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Revolution Wealth//Rumbo 2027//ES',
-      'BEGIN:VEVENT',
-      `UID:rumbo-2027@revolution.inc`,
-      `DTSTAMP:${icsFecha(new Date().toISOString())}`,
-      `DTSTART:${icsFecha(ics.inicio)}`,
-      `DTEND:${icsFecha(ics.fin)}`,
-      `SUMMARY:${icsTexto(ics.titulo)}`,
-      `LOCATION:${icsTexto(ics.lugar)}`,
-      `DESCRIPTION:${icsTexto(ics.descripcion)}`,
-      'END:VEVENT',
-      'END:VCALENDAR',
-    ].join('\r\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([contenido], { type: 'text/calendar;charset=utf-8' }));
-    a.download = 'rumbo-2027.ics';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  // ——— Agregar al calendario ———
+  // Una página web no puede saber qué apps de calendario tiene la persona, así que se decide así:
+  // 1) por el correo que escribió: gmail → Google Calendar; hotmail/outlook/live → Outlook web;
+  //    icloud/me/mac → archivo .ics (Calendario de Apple);
+  // 2) si es correo de empresa u otro, por el dispositivo: Android → Google Calendar;
+  //    iPhone, iPad, Mac, Windows y el resto → archivo .ics, que abre el calendario de
+  //    siempre del equipo (Calendario de Apple u Outlook).
+  const cal = root.querySelector('[data-cal]');
+  const destinoCalendario = () => {
+    const correo = (form.querySelector('input[name="email"]')?.value || '').trim().toLowerCase();
+    const dominio = correo.split('@')[1] || '';
+    if (/^(gmail|googlemail)\./.test(dominio)) return 'google';
+    if (/^(hotmail|outlook|live|msn)\./.test(dominio)) return 'outlook';
+    if (/^(icloud|me|mac)\.com$/.test(dominio)) return 'ics';
+    return /android/i.test(navigator.userAgent) ? 'google' : 'ics';
+  };
+  cal?.addEventListener('click', () => {
+    const destino = destinoCalendario();
+    if (destino === 'ics') window.location.href = cal.dataset.calIcs;
+    else window.open(destino === 'google' ? cal.dataset.calGoogle : cal.dataset.calOutlook, '_blank', 'noopener');
   });
 
   sync();

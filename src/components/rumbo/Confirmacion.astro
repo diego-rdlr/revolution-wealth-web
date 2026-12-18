@@ -7,16 +7,12 @@
 // El comportamiento vive en src/scripts/rumbo-2027.js.
 import { rumbo2027 as r } from '../../data/rumbo2027';
 import { HUBSPOT, hubspotSubmitUrl } from '../../config/hubspot';
+import { googleCalendarUrl, outlookPersonalUrl } from '../../data/rumbo2027-calendario';
+import { u } from '../../config/base';
 
 const f = r.form;
 const endpoint = HUBSPOT.rumbo2027FormId ? hubspotSubmitUrl(HUBSPOT.rumbo2027FormId) : '';
-const ics = {
-  titulo: `Rumbo 2027 · ${r.subtitulo}`,
-  lugar: r.evento.lugar,
-  inicio: r.evento.inicioISO,
-  fin: r.evento.finISO,
-  descripcion: 'Evento privado de Revolution Wealth.',
-};
+const icsUrl = u('/rumbo-2027.ics');
 ---
 
 <div class="rb-registro" id="confirmar">
@@ -30,7 +26,7 @@ const ics = {
         </a>
       </div>
     ) : (
-      <div class="rb-rsvp" data-rsvp data-endpoint={endpoint} data-ics={JSON.stringify(ics)}>
+      <div class="rb-rsvp" data-rsvp data-endpoint={endpoint}>
         <form class="rb-registro__cuerpo rb-form" novalidate data-rsvp-form>
           <div class="rb-campo" data-campo="rumbo_2027_estado">
             <fieldset class="rb-grupo">
@@ -161,7 +157,14 @@ const ics = {
           <span class="rb-sello" aria-hidden="true" />
           <p class="rb-gracias__titulo">{r.gracias.si.title}</p>
           <p>{r.gracias.si.texto}</p>
-          <button type="button" class="rb-boton rb-boton--contorno rb-boton--ancho" data-rsvp-ics>
+          <button
+            type="button"
+            class="rb-boton rb-boton--contorno rb-boton--ancho"
+            data-cal
+            data-cal-google={googleCalendarUrl}
+            data-cal-outlook={outlookPersonalUrl}
+            data-cal-ics={icsUrl}
+          >
             {r.gracias.calendario}
           </button>
         </div>
