@@ -65,6 +65,7 @@ export const rumbo2027 = {
       { nombre: 'Pablo Sánchez Serrano', cargo: 'Co Fundador de Revolution Inc.', foto: 'pablo-sanchez' },
       { nombre: 'Javier Morodo', cargo: 'Fundador de Revolution Inc.', foto: 'javier-morodo' },
       { nombre: 'Vinicius Ramos', cargo: 'CEO de Revolution Wealth', foto: 'vinicius-ramos' },
+      { nombre: 'Andrés Olea', cargo: 'VP Financial Products de GBM', foto: 'andres-olea' },
       { nombre: 'Gabriel Pinedo', cargo: 'Chief Investment Officer', foto: 'gabriel-pinedo' },
       { nombre: 'Jesús Paz', cargo: 'CFA, CAIA · Director de Estrategia de Inversión', foto: 'jesus-paz' },
       { nombre: 'David Rodríguez', cargo: 'CEO de Revolution Capital', foto: 'david-rodriguez' },

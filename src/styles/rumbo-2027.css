@@ -408,10 +408,17 @@
   color: var(--slate);
 }
 .rb-ponentes__lista {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 64px 40px;
+  /* 4 arriba y 3 centrados abajo, como el Figma ("Ponentes · 4 + 3"). */
+  --rb-col: 4;
+  --rb-gap-x: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 64px var(--rb-gap-x);
   margin-top: 72px;
+}
+.rb-ponentes__lista > * {
+  width: calc((100% - (var(--rb-col) - 1) * var(--rb-gap-x)) / var(--rb-col));
 }
 .rb-ponente img {
   display: block;
@@ -426,7 +433,7 @@
   margin-top: 16px;
   font-family: var(--f-display);
   font-weight: 300;
-  font-size: clamp(1.75rem, 1.4rem + 0.9vw, 2.25rem); /* 36 */
+  font-size: clamp(1.5rem, 1.25rem + 0.6vw, 1.875rem); /* 30: con 4 por fila */
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
@@ -926,8 +933,9 @@
     padding-top: 100px;
   }
   .rb-ponentes__lista {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 48px 24px;
+    --rb-col: 2;
+    --rb-gap-x: 24px;
+    gap: 48px var(--rb-gap-x);
   }
 }
 
@@ -1032,7 +1040,8 @@
     padding-block: 56px 64px;
   }
   .rb-ponentes__lista {
-    gap: 32px 14px;
+    --rb-gap-x: 14px;
+    gap: 32px var(--rb-gap-x);
     margin-top: 40px;
   }
   .rb-ponente img {
