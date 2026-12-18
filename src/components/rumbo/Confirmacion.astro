@@ -79,7 +79,13 @@ const ics = {
           <div class="rb-campo" data-campo="mobilephone">
             <label class="rb-label" for="rb-celular">{f.celular.label}</label>
             <div class="rb-tel">
-              <span class="rb-tel__lada" aria-hidden="true">+52</span>
+              <select class="rb-tel__lada" name="lada" aria-label="Lada del país" data-lada>
+                {f.celular.ladas.map(([pais, codigo]) => (
+                  <option value={pais} data-codigo={codigo} data-placeholder={pais === 'MX' ? f.celular.placeholder : f.celular.placeholderOtro}>
+                    {pais} +{codigo}
+                  </option>
+                ))}
+              </select>
               <input
                 id="rb-celular"
                 name="mobilephone"

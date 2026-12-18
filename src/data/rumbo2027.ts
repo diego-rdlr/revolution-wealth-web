@@ -97,6 +97,16 @@ export const rumbo2027 = {
     celular: {
       label: 'Teléfono / Whatsapp',
       placeholder: '10 dígitos',
+      placeholderOtro: 'Número sin lada',
+      /** Lada por país: se muestra la abreviación (sin bandera). El primero es el de default. */
+      ladas: [
+        ['MX', '52'], ['US', '1'], ['CA', '1'], ['ES', '34'],
+        ['AE', '971'], ['AR', '54'], ['AU', '61'], ['BE', '32'], ['BO', '591'], ['BR', '55'], ['CH', '41'],
+        ['CL', '56'], ['CN', '86'], ['CO', '57'], ['CR', '506'], ['DE', '49'], ['DO', '1'], ['EC', '593'],
+        ['FR', '33'], ['GB', '44'], ['GT', '502'], ['HN', '504'], ['IE', '353'], ['IL', '972'], ['IN', '91'],
+        ['IT', '39'], ['JP', '81'], ['KR', '82'], ['NI', '505'], ['NL', '31'], ['PA', '507'], ['PE', '51'],
+        ['PR', '1'], ['PT', '351'], ['PY', '595'], ['SV', '503'], ['UY', '598'], ['VE', '58'],
+      ] as [string, string][],
       ayuda: 'Por aquí te mandamos la confirmación y el recordatorio.',
     },
     acompanante: { label: '¿Vienes con acompañante?', nombre: 'Correo de tu acompañante', placeholder: 'Correo de tu acompañante' },

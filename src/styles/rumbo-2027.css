@@ -590,15 +590,33 @@
 }
 .rb-tel__lada {
   position: absolute;
-  top: 50%;
-  left: 18px;
-  transform: translateY(-50%);
-  font-size: 16px;
+  top: 1px;
+  bottom: 1px;
+  left: 1px;
+  width: 104px;
+  padding: 0 26px 0 17px;
+  border: 0;
+  border-right: 1px solid var(--rb-borde-campo);
+  border-radius: 10px 0 0 10px;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23a7adb6' stroke-width='1.4'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center;
   color: var(--mist);
-  pointer-events: none;
+  font: inherit;
+  font-size: 16px;
+  color-scheme: dark;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.rb-tel__lada:focus {
+  outline: none;
+  color: var(--paper);
+}
+.rb-tel__lada option {
+  background: #141414;
+  color: var(--paper);
 }
 .rb-form .rb-tel input[type='tel'] {
-  padding-left: 58px;
+  padding-left: 122px;
 }
 .rb-ayuda {
   margin-top: 6px;
