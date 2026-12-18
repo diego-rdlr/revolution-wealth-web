@@ -21,6 +21,22 @@ export const googleCalendarUrl =
     ctz: 'America/Mexico_City',
   }).toString();
 
+const iso = (x: string) => new Date(x).toISOString().replace(/\.\d{3}Z$/, 'Z');
+const outlook = (host: string) =>
+  `https://${host}/calendar/0/deeplink/compose?` +
+  new URLSearchParams({
+    path: '/calendar/action/compose',
+    rru: 'addevent',
+    subject: titulo,
+    startdt: iso(r.evento.inicioISO),
+    enddt: iso(r.evento.finISO),
+    location: lugar,
+    body: descripcion,
+  }).toString();
+
+/** Outlook en la web para cuentas personales (hotmail, outlook, live). */
+export const outlookPersonalUrl = outlook('outlook.live.com');
+
 const texto = (t: string) => t.replace(/[\\,;]/g, (c) => '\\' + c);
 
 export const icsContenido = () =>

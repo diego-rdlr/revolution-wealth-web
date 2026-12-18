@@ -7,7 +7,7 @@
 // El comportamiento vive en src/scripts/rumbo-2027.js.
 import { rumbo2027 as r } from '../../data/rumbo2027';
 import { HUBSPOT, hubspotSubmitUrl } from '../../config/hubspot';
-import { googleCalendarUrl } from '../../data/rumbo2027-calendario';
+import { googleCalendarUrl, outlookPersonalUrl } from '../../data/rumbo2027-calendario';
 import { u } from '../../config/base';
 
 const f = r.form;
@@ -157,15 +157,16 @@ const icsUrl = u('/rumbo-2027.ics');
           <span class="rb-sello" aria-hidden="true" />
           <p class="rb-gracias__titulo">{r.gracias.si.title}</p>
           <p>{r.gracias.si.texto}</p>
-          <div class="rb-cal" data-cal>
-            <button type="button" class="rb-boton rb-boton--contorno rb-boton--ancho" data-cal-abrir aria-expanded="false" aria-controls="rb-cal-opciones">
-              {r.gracias.calendario}
-            </button>
-            <div class="rb-cal__opciones" id="rb-cal-opciones" data-cal-opciones hidden>
-              <a class="rb-boton rb-boton--contorno" href={googleCalendarUrl} target="_blank" rel="noopener">Google</a>
-              <a class="rb-boton rb-boton--contorno" href={icsUrl}>Apple / Outlook</a>
-            </div>
-          </div>
+          <button
+            type="button"
+            class="rb-boton rb-boton--contorno rb-boton--ancho"
+            data-cal
+            data-cal-google={googleCalendarUrl}
+            data-cal-outlook={outlookPersonalUrl}
+            data-cal-ics={icsUrl}
+          >
+            {r.gracias.calendario}
+          </button>
         </div>
         <div class="rb-registro__cuerpo rb-gracias" data-rsvp-gracias="no" hidden tabindex="-1">
           <span class="rb-sello" aria-hidden="true" />
