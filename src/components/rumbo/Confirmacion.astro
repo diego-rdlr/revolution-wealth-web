@@ -119,15 +119,53 @@ const icsUrl = u('/rumbo-2027.ics');
           </div>
 
           <div class="rb-campo" data-campo="rumbo_2027_nombre_acompanante" data-si-acompanante hidden>
-            <label class="rb-label" for="rb-acompanante">{f.acompanante.nombre}</label>
+            <label class="rb-label" for="rb-acompanante-nombre">{f.acompanante.nombre}</label>
             <input
-              id="rb-acompanante"
+              id="rb-acompanante-nombre"
               name="rumbo_2027_nombre_acompanante"
-              type="email"
+              type="text"
               autocomplete="off"
-              placeholder={f.acompanante.placeholder}
+              placeholder={f.acompanante.nombrePlaceholder}
               data-requerido
             />
+            <p class="rb-error" data-error hidden />
+          </div>
+
+          <div class="rb-campo" data-campo="rumbo_2027_correo_acompanante" data-si-acompanante hidden>
+            <label class="rb-label" for="rb-acompanante-correo">{f.acompanante.correo}</label>
+            <input
+              id="rb-acompanante-correo"
+              name="rumbo_2027_correo_acompanante"
+              type="email"
+              autocomplete="off"
+              inputmode="email"
+              placeholder={f.acompanante.correoPlaceholder}
+              data-requerido
+            />
+            <p class="rb-error" data-error hidden />
+          </div>
+
+          <div class="rb-campo" data-campo="rumbo_2027_telefono_acompanante" data-si-acompanante hidden>
+            <label class="rb-label" for="rb-acompanante-telefono">{f.acompanante.telefono}</label>
+            <div class="rb-tel">
+              <select class="rb-tel__lada" name="lada_acompanante" aria-label="Lada del país del acompañante" data-lada>
+                {f.celular.ladas.map(([pais, codigo]) => (
+                  <option value={pais} data-codigo={codigo} data-placeholder={pais === 'MX' ? f.celular.placeholder : f.celular.placeholderOtro}>
+                    {pais} +{codigo}
+                  </option>
+                ))}
+              </select>
+              <input
+                id="rb-acompanante-telefono"
+                name="rumbo_2027_telefono_acompanante"
+                type="tel"
+                autocomplete="off"
+                inputmode="tel"
+                maxlength="20"
+                placeholder={f.celular.placeholder}
+                data-requerido
+              />
+            </div>
             <p class="rb-error" data-error hidden />
           </div>
 

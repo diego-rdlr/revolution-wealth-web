@@ -5,7 +5,8 @@
 //   (correo | whatsapp). Al leerlos se borran de la barra de direcciones para que el correo no se
 //   quede a la vista ni se comparta por accidente. Ver docs/HUBSPOT-RUMBO-2027.md (pendiente de
 //   seguridad: código por invitado en vez del correo).
-// - Envía a HubSpot: estado, nombre, correo, teléfono (mobilephone, con la lada del país elegida), acompañante,
+// - Envía a HubSpot: estado, nombre, correo, teléfono (mobilephone, con la lada del país elegida), acompañante
+//   (nombre, correo y teléfono),
 //   canal y fecha de confirmación.
 
 const ZONA = 'America/Mexico_City';
@@ -38,15 +39,22 @@ const form = root && root.querySelector('[data-rsvp-form]');
 
 if (root && form) {
   const $ = (sel) => form.querySelector(sel);
-  const lada = $('[data-lada]');
-  const codigoLada = () => (lada ? lada.selectedOptions[0].dataset.codigo : '52');
-  if (lada) {
+  // Cada teléfono (el del invitado y el del acompañante) tiene su propia lada.
+  const codigoLada = (el) => {
+    const lada = el && el.closest('.rb-tel') && el.closest('.rb-tel').querySelector('[data-lada]');
+    return lada ? lada.selectedOptions[0].dataset.codigo : '52';
+  };
+  const telefono = (name) => {
+    const input = $(`input[name="${name}"]`);
+    return normalizaTelefono(input.value, codigoLada(input));
+  };
+  form.querySelectorAll('[data-lada]').forEach((lada) => {
     lada.addEventListener('change', () => {
-      const tel = $('input[name="mobilephone"]');
+      const tel = lada.closest('.rb-tel').querySelector('input[type="tel"]');
       tel.placeholder = lada.selectedOptions[0].dataset.placeholder;
       tel.focus();
     });
-  }
+  });
   const boton = root.querySelector('[data-rsvp-boton]');
   const etiqueta = root.querySelector('[data-rsvp-etiqueta]');
   const fallo = root.querySelector('[data-rsvp-fallo]');
@@ -103,8 +111,8 @@ if (root && form) {
         const v = input.value.trim();
         if (!v && input.hasAttribute('data-requerido')) msg = 'Este dato es necesario.';
         else if (v && input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = 'Revisa tu correo.';
-        else if (v && input.type === 'tel' && !normalizaTelefono(v, codigoLada()))
-          msg = codigoLada() === '52' ? 'Escribe tu teléfono a 10 dígitos.' : 'Revisa tu teléfono.';
+        else if (v && input.type === 'tel' && !normalizaTelefono(v, codigoLada(input)))
+          msg = codigoLada(input) === '52' ? 'Escribe el teléfono a 10 dígitos.' : 'Revisa el teléfono.';
       }
       setError(campo, msg);
       if (msg && !primero) primero = campo;
@@ -135,12 +143,16 @@ if (root && form) {
     add('firstname', $('input[name="firstname"]').value);
     add('lastname', $('input[name="lastname"]').value);
     add('email', $('input[name="email"]').value);
-    add('mobilephone', normalizaTelefono($('input[name="mobilephone"]').value, codigoLada()));
+    add('mobilephone', telefono('mobilephone'));
     add('rumbo_2027_estado', estado);
     if (estado === 'Confirmado') {
       const acompanante = marcado('rumbo_2027_acompanante');
       add('rumbo_2027_acompanante', acompanante);
-      if (acompanante === 'Sí') add('rumbo_2027_nombre_acompanante', $('input[name="rumbo_2027_nombre_acompanante"]').value);
+      if (acompanante === 'Sí') {
+        add('rumbo_2027_nombre_acompanante', $('input[name="rumbo_2027_nombre_acompanante"]').value);
+        add('rumbo_2027_correo_acompanante', $('input[name="rumbo_2027_correo_acompanante"]').value);
+        add('rumbo_2027_telefono_acompanante', telefono('rumbo_2027_telefono_acompanante'));
+      }
     } else {
       add('rumbo_2027_acompanante', 'No');
     }
