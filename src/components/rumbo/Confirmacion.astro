@@ -7,7 +7,7 @@
 // El comportamiento vive en src/scripts/rumbo-2027.js.
 import { rumbo2027 as r } from '../../data/rumbo2027';
 import { HUBSPOT, hubspotSubmitUrl } from '../../config/hubspot';
-import { googleCalendarUrl, outlookPersonalUrl } from '../../data/rumbo2027-calendario';
+import { googleCalendarUrl, outlookPersonalUrl, outlookTrabajoUrl } from '../../data/rumbo2027-calendario';
 import { u } from '../../config/base';
 
 const f = r.form;
@@ -163,6 +163,7 @@ const icsUrl = u('/rumbo-2027.ics');
             data-cal
             data-cal-google={googleCalendarUrl}
             data-cal-outlook={outlookPersonalUrl}
+            data-cal-outlook-trabajo={outlookTrabajoUrl}
             data-cal-ics={icsUrl}
           >
             {r.gracias.calendario}
