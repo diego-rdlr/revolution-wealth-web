@@ -1024,3 +1024,21 @@
     transition: none !important;
   }
 }
+
+/* ——— Agregar al calendario ——— */
+.rb-cal {
+  width: 100%;
+}
+.rb-cal [hidden] {
+  display: none;
+}
+.rb-cal__opciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 480px) {
+  .rb-cal__opciones {
+    grid-template-columns: 1fr;
+  }
+}

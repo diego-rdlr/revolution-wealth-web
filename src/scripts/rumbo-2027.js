@@ -181,31 +181,14 @@ if (root && form) {
     }
   });
 
-  // ——— Agregar al calendario (.ics) ———
-  const ics = JSON.parse(root.dataset.ics || '{}');
-  const icsFecha = (iso) => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const icsTexto = (t) => String(t).replace(/[\\,;]/g, (c) => '\\' + c);
-  root.querySelector('[data-rsvp-ics]')?.addEventListener('click', () => {
-    const contenido = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Revolution Wealth//Rumbo 2027//ES',
-      'BEGIN:VEVENT',
-      `UID:rumbo-2027@revolution.inc`,
-      `DTSTAMP:${icsFecha(new Date().toISOString())}`,
-      `DTSTART:${icsFecha(ics.inicio)}`,
-      `DTEND:${icsFecha(ics.fin)}`,
-      `SUMMARY:${icsTexto(ics.titulo)}`,
-      `LOCATION:${icsTexto(ics.lugar)}`,
-      `DESCRIPTION:${icsTexto(ics.descripcion)}`,
-      'END:VEVENT',
-      'END:VCALENDAR',
-    ].join('\r\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([contenido], { type: 'text/calendar;charset=utf-8' }));
-    a.download = 'rumbo-2027.ics';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  // ——— Agregar al calendario: abre las opciones Google / Apple y Outlook (.ics estático) ———
+  const calAbrir = root.querySelector('[data-cal-abrir]');
+  const calOpciones = root.querySelector('[data-cal-opciones]');
+  calAbrir?.addEventListener('click', () => {
+    calOpciones.hidden = false;
+    calAbrir.hidden = true;
+    calAbrir.setAttribute('aria-expanded', 'true');
+    calOpciones.querySelector('a')?.focus();
   });
 
   sync();
