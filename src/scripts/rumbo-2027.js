@@ -66,7 +66,10 @@ if (root && form) {
     const el = $(`input[name="${name}"]`);
     if (el && valor && !el.value) el.value = valor.trim();
   };
-  pon('email', params.get('email') || params.get('correo'));
+  // Un "+" sin codificar en la liga (dmagana+prueba@...) llega como espacio. Un correo nunca lleva
+  // espacios, así que se regresan a "+".
+  const correo = (params.get('email') || params.get('correo') || '').trim().replace(/ /g, '+');
+  pon('email', correo);
   pon('firstname', params.get('nombre'));
   pon('lastname', params.get('apellido'));
   const canal = CANALES[(params.get('canal') || '').toLowerCase()] || '';
