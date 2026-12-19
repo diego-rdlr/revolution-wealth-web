@@ -43,6 +43,7 @@ const imageUrl = image ? new URL(image, Astro.site).href : undefined;
       )
     }
     {MOTION_ENABLED && <Motion />}
+    <slot name="head" />
   </head>
   <body>
     <slot />

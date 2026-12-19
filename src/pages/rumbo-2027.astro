@@ -10,6 +10,7 @@ import '../styles/rumbo-2027.css';
 import Base from '../layouts/Base.astro';
 import Confirmacion from '../components/rumbo/Confirmacion.astro';
 import { u } from '../config/base';
+import { HUBSPOT } from '../config/hubspot';
 import { rumbo2027 as r } from '../data/rumbo2027';
 
 const img = (f: string) => u(`/img/rumbo-2027/${f}`);
@@ -24,6 +25,9 @@ const flecha = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stro
 ---
 
 <Base title={r.meta.title} description={r.meta.description} image={r.meta.image}>
+  {/* Código de seguimiento de HubSpot solo en esta página: visitas y de dónde llegan (correo o WhatsApp),
+      y la cookie hubspotutk que el formulario manda para ligar la visita al contacto. */}
+  <script slot="head" is:inline id="hs-script-loader" async defer src={`https://js.hs-scripts.com/${HUBSPOT.portalId}.js`}></script>
   <main class="rumbo">
     <header class="rb-nav">
       <div class="rb-nav__marcas">
