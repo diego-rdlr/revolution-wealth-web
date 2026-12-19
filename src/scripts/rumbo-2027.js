@@ -8,6 +8,9 @@
 // - Envía a HubSpot: estado, nombre, correo, teléfono (mobilephone, con la lada del país elegida), acompañante
 //   (nombre, correo y teléfono),
 //   canal y fecha de confirmación.
+// - Si confirma con acompañante y le pone correo, manda un segundo envío (otro formulario de HubSpot)
+//   que crea o actualiza el contacto del acompañante, con el correo de quien lo invitó en
+//   rumbo_2027_acompanante_de. No cambia el estado del acompañante ni lleva la cookie de seguimiento.
 
 const ZONA = 'America/Mexico_City';
 const CANALES = { correo: 'Correo', email: 'Correo', mail: 'Correo', whatsapp: 'WhatsApp', wa: 'WhatsApp' };
@@ -181,7 +184,32 @@ if (root && form) {
     if (!endpoint) throw new Error('Formulario de HubSpot sin conectar (rumbo2027FormId vacío en src/config/hubspot.ts)');
     const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     if (!r.ok) throw new Error(`HubSpot respondió ${r.status}: ${await r.text()}`);
+    if (estado === 'Confirmado' && marcado('rumbo_2027_acompanante') === 'Sí') {
+      // Si falla, el registro del invitado ya quedó: no se le muestra error.
+      await enviaAcompanante().catch((err) => console.error(err));
+    }
     return estado;
+  };
+
+  // Contacto del acompañante. Sin hutk a propósito: la cookie es de quien llena el formulario y,
+  // si se mandara, HubSpot le pegaría su historial de visitas al contacto del acompañante.
+  const enviaAcompanante = async () => {
+    const endpoint = root.dataset.endpointAcompanante;
+    const correoInvitado = $('input[name="email"]').value.trim().toLowerCase();
+    const correo = $('input[name="rumbo_2027_correo_acompanante"]').value.trim().toLowerCase();
+    if (!endpoint || !correo || correo === correoInvitado) return;
+    const [nombre, ...apellidos] = $('input[name="rumbo_2027_nombre_acompanante"]').value.trim().split(/\s+/);
+    const fields = [];
+    const add = (name, value) => value && fields.push({ objectTypeId: '0-1', name, value: String(value).trim() });
+    add('email', correo);
+    add('firstname', nombre);
+    add('lastname', apellidos.join(' '));
+    add('mobilephone', telefono('rumbo_2027_telefono_acompanante'));
+    add('rumbo_2027_acompanante_de', correoInvitado);
+    add('rumbo_2027_fecha_confirmacion', hoyHubSpot());
+    const body = { fields, context: { pageUri: location.origin + location.pathname, pageName: document.title } };
+    const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(`HubSpot (acompañante) respondió ${r.status}: ${await r.text()}`);
   };
 
   form.addEventListener('submit', async (e) => {

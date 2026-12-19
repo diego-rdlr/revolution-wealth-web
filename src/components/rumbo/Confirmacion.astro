@@ -12,6 +12,9 @@ import { u } from '../../config/base';
 
 const f = r.form;
 const endpoint = HUBSPOT.rumbo2027FormId ? hubspotSubmitUrl(HUBSPOT.rumbo2027FormId) : '';
+const endpointAcompanante = HUBSPOT.rumbo2027AcompananteFormId
+  ? hubspotSubmitUrl(HUBSPOT.rumbo2027AcompananteFormId)
+  : '';
 const icsUrl = u('/rumbo-2027.ics');
 ---
 
@@ -26,7 +29,7 @@ const icsUrl = u('/rumbo-2027.ics');
         </a>
       </div>
     ) : (
-      <div class="rb-rsvp" data-rsvp data-endpoint={endpoint} data-hs-portal={HUBSPOT.portalId}>
+      <div class="rb-rsvp" data-rsvp data-endpoint={endpoint} data-endpoint-acompanante={endpointAcompanante} data-hs-portal={HUBSPOT.portalId}>
         <form class="rb-registro__cuerpo rb-form" novalidate data-rsvp-form data-hs-do-not-collect="true">
           <div class="rb-campo" data-campo="rumbo_2027_estado">
             <fieldset class="rb-grupo">

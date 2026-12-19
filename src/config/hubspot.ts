@@ -21,6 +21,13 @@ export const HUBSPOT = {
    * Campos: firstname, lastname, email y el grupo "Evento Rumbo 2027". Ver docs/HUBSPOT-RUMBO-2027.md
    */
   rumbo2027FormId: 'bf88082b-e383-497f-b6da-c0ea873ebbbc',
+  /**
+   * Rumbo 2027 · acompañante: "RW · Rumbo 2027 · Acompañante (web)" (creado el 19-dic). Si alguien registra acompañante
+   * con correo, la página manda un segundo envío para crear o actualizar el contacto del acompañante.
+   * Campos: firstname, lastname, email, mobilephone, rumbo_2027_acompanante_de y
+   * rumbo_2027_fecha_confirmacion. Vacío = no se crea el contacto del acompañante.
+   */
+  rumbo2027AcompananteFormId: '5878ca08-0f82-4b0d-ae53-4c991d7aee89',
 };
 
 export const hubspotSubmitUrl = (formId: string) =>
