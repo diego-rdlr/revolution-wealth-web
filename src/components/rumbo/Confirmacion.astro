@@ -27,7 +27,7 @@ const icsUrl = u('/rumbo-2027.ics');
       </div>
     ) : (
       <div class="rb-rsvp" data-rsvp data-endpoint={endpoint}>
-        <form class="rb-registro__cuerpo rb-form" novalidate data-rsvp-form>
+        <form class="rb-registro__cuerpo rb-form" novalidate data-rsvp-form data-hs-do-not-collect="true">
           <div class="rb-campo" data-campo="rumbo_2027_estado">
             <fieldset class="rb-grupo">
               <legend class="rb-label">{f.asistencia.label}</legend>
