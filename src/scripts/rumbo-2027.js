@@ -79,6 +79,16 @@ if (root && form) {
     history.replaceState(null, '', location.pathname + (resto ? `?${resto}` : '') + location.hash);
   }
 
+  // Código de seguimiento de HubSpot: se carga hasta aquí, cuando el correo y el nombre ya se borraron
+  // de la barra de direcciones, para que no viajen en la URL que registra la analítica.
+  if (root.dataset.hsPortal && !document.getElementById('hs-script-loader')) {
+    const hs = document.createElement('script');
+    hs.id = 'hs-script-loader';
+    hs.async = true;
+    hs.src = `https://js.hs-scripts.com/${root.dataset.hsPortal}.js`;
+    document.head.appendChild(hs);
+  }
+
   // ——— Campos que dependen de otra respuesta ———
   const marcado = (name) => (form.querySelector(`input[name="${name}"]:checked`) || {}).value || '';
   const sync = () => {
