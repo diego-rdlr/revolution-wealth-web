@@ -10,7 +10,8 @@
 //   canal y fecha de confirmación.
 // - Si confirma con acompañante y le pone correo, manda un segundo envío (otro formulario de HubSpot)
 //   que crea o actualiza el contacto del acompañante, con el correo de quien lo invitó en
-//   rumbo_2027_acompanante_de. No cambia el estado del acompañante ni lleva la cookie de seguimiento.
+//   rumbo_2027_acompanante_de. Su nombre va a rumbo_2027_nombre_registrado y
+//   rumbo_2027_apellido_registrado, no a firstname/lastname. No cambia el estado del acompañante ni lleva la cookie de seguimiento.
 
 const ZONA = 'America/Mexico_City';
 const CANALES = { correo: 'Correo', email: 'Correo', mail: 'Correo', whatsapp: 'WhatsApp', wa: 'WhatsApp' };
@@ -202,8 +203,11 @@ if (root && form) {
     const fields = [];
     const add = (name, value) => value && fields.push({ objectTypeId: '0-1', name, value: String(value).trim() });
     add('email', correo);
-    add('firstname', nombre);
-    add('lastname', apellidos.join(' '));
+    // El nombre no va a firstname/lastname: si el acompañante ya existía en HubSpot, se le
+    // sobrescribiría con lo que escribió el invitado. El workflow "Rumbo 2027 · Acompañantes"
+    // lo copia a Nombre y Apellido solo si el contacto no tiene nombre.
+    add('rumbo_2027_nombre_registrado', nombre);
+    add('rumbo_2027_apellido_registrado', apellidos.join(' '));
     add('mobilephone', telefono('rumbo_2027_telefono_acompanante'));
     add('rumbo_2027_acompanante_de', correoInvitado);
     add('rumbo_2027_fecha_confirmacion', hoyHubSpot());
