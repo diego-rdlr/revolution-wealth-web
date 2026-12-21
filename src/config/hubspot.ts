@@ -24,8 +24,8 @@ export const HUBSPOT = {
   /**
    * Rumbo 2027 · acompañante: "RW · Rumbo 2027 · Acompañante (web)" (creado el 19-dic). Si alguien registra acompañante
    * con correo, la página manda un segundo envío para crear o actualizar el contacto del acompañante.
-   * Campos: firstname, lastname, email, mobilephone, rumbo_2027_acompanante_de y
-   * rumbo_2027_fecha_confirmacion. Vacío = no se crea el contacto del acompañante.
+   * Campos: email, mobilephone, rumbo_2027_nombre_registrado, rumbo_2027_apellido_registrado,
+   * rumbo_2027_acompanante_de y rumbo_2027_fecha_confirmacion. Vacío = no se crea el contacto del acompañante.
    */
   rumbo2027AcompananteFormId: '5878ca08-0f82-4b0d-ae53-4c991d7aee89',
 };
